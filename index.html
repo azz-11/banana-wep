@@ -297,7 +297,25 @@ body.slides .map-svg{max-height:690px}
 .delta{display:inline-block;background:var(--yellow);color:var(--navy);border-radius:99px;padding:.05em .7em;font-weight:800;font-size:.9em}
 .ref{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
-/* ============ 14 الخلاصة ============ */
+/* ============ 14 منتجات مقترحة ============ */
+.np-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4cqi,32px)}
+@container (max-width:900px){.np-grid{grid-template-columns:1fr}}
+.np{display:grid;grid-template-columns:minmax(150px,.8fr) 1.2fr;gap:clamp(12px,1.8cqi,24px);align-items:center;border-top:6px solid var(--yellow)}
+@container (max-width:560px){.np{grid-template-columns:1fr}.np-art{width:min(100%,220px);margin-inline:auto}}
+.np-art{background:var(--cream);border-radius:18px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.np-art svg{width:92%;height:auto;display:block;direction:ltr;overflow:visible}
+.np .lbl{font-size:.78em;font-weight:700;color:var(--muted)}
+.np h3{font-size:1.35em;margin:.15em 0 .35em}
+.np p{font-size:.95em}
+.np ul{list-style:none;margin:.7em 0 0;padding:0;display:grid;gap:5px}
+.np li{display:flex;gap:8px;align-items:flex-start;font-size:.9em;line-height:1.4}
+.np li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--yellow);margin-top:.4em;box-shadow:inset -2px -2px 0 rgba(0,46,64,.35)}
+.np .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:.8em}
+.np-why{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(16px,2cqi,26px)}
+.np-why span{background:var(--navy);color:var(--cream);border-radius:99px;padding:.25em 1em;font-weight:700;font-size:.92em}
+.np-why b{color:var(--yellow)}
+
+/* ============ 15 الخلاصة ============ */
 #next{flex-direction:column;justify-content:center}
 .dec{display:flex;flex-direction:column;gap:8px;border-top:6px solid var(--yellow)}
 .dec .no{font-family:Nunito;font-weight:900;font-size:2.2em;line-height:1;color:var(--yellow);-webkit-text-stroke:1.5px var(--navy)}
@@ -649,11 +667,99 @@ details ul{margin:.5em 0 0;padding-inline-start:1.2em}
   </div>
 </section>
 
-<!-- 14 الخلاصة -->
+<!-- 14 منتجات مقترحة -->
+<section class="sec t-paper" id="newprod" data-title="منتجات مقترحة">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker"><span class="n">14</span>منتجات مقترحة للإضافة</span>
+      <h2 class="title">نفس البنانا الأساسية، <span class="hl">بشكل جديد</span></h2>
+      <p class="lead">منتجين نقدر نضيفهم بدون خط إنتاج جديد: الاثنين يطلعون من نفس عجينة البنانا اللي نخبزها كل يوم، ويعطون المحل سبب زيارة ثاني في الصيف والمساء.</p>
+    </div>
+    <div class="np-grid">
+      <article class="card np" id="npIce">
+        <div class="np-art">
+          <svg viewBox="0 0 220 220" role="img" aria-label="كوب آيسكريم وعليه فتات البنانا المحمّص">
+            <ellipse cx="110" cy="200" rx="62" ry="8" fill="#002E40" opacity=".12"/>
+            <g class="np-swirl">
+              <path d="M62 92 C58 70 80 62 92 66 C92 48 128 44 132 62 C150 58 164 74 156 92 Z" fill="#FFF6E6" stroke="#002E40" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M92 66 C96 50 116 46 122 54" fill="none" stroke="#002E40" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
+              <path d="M78 80 C98 72 124 72 144 80" fill="none" stroke="#002E40" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
+            </g>
+            <g class="np-crumbs" fill="#FDB303" stroke="#002E40" stroke-width="1.6">
+              <rect x="86" y="58" width="9" height="7" rx="2" transform="rotate(-18 90 61)"/>
+              <rect x="112" y="50" width="8" height="6" rx="2" transform="rotate(22 116 53)"/>
+              <rect x="130" y="66" width="9" height="7" rx="2" transform="rotate(-30 134 69)"/>
+              <rect x="72" y="78" width="8" height="6" rx="2" transform="rotate(14 76 81)"/>
+              <rect x="100" y="70" width="10" height="7" rx="2" transform="rotate(-8 105 73)"/>
+              <rect x="144" y="80" width="7" height="6" rx="2" transform="rotate(30 147 83)"/>
+              <rect x="118" y="80" width="7" height="5" rx="2" transform="rotate(-24 121 82)"/>
+            </g>
+            <path d="M54 92 H166 L152 196 H68 Z" fill="#002E40"/>
+            <path d="M54 92 H166 L164 108 H56 Z" fill="#FCC014"/>
+            <text x="110" y="152" text-anchor="middle" font-family="Nunito,Arial" font-weight="900" font-size="19" fill="#FCC014" letter-spacing="1">BANANA</text>
+            <g fill="#FCC014"><ellipse cx="80" cy="174" rx="3.4" ry="2.4"/><ellipse cx="138" cy="128" rx="2.8" ry="2"/><ellipse cx="142" cy="178" rx="2.4" ry="1.8"/></g>
+            <path d="M156 30 L136 80" stroke="#002E40" stroke-width="7" stroke-linecap="round"/>
+            <path d="M156 30 L136 80" stroke="#FBE9CA" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="lbl">المنتج المقترح 01 · بارد</div>
+          <h3>آيسكريم بنانا كرمبل</h3>
+          <p>آيسكريم أساسي في كوب، وعليه فتات البنانا بريد المحمّص بالفرن. نفس فكرة آيسكريم الكوب اللي ينخلط فيه أوريو أو كتكات، بس بطعمنا إحنا.</p>
+          <ul>
+            <li>الفتات من أطراف القوالب وبقايا التقطيع، يعني نستفيد منها بدل ما تنهدر.</li>
+            <li>نقدر نزيد عليه صوص من صوصات بوكس اللمّة.</li>
+            <li>منتج صيفي يرفع البيع في الأيام الحارة والمساء.</li>
+          </ul>
+          <div class="tags"><span class="tag y">آيسكريم أساسي</span><span class="tag">فتات بنانا محمّص</span><span class="tag">صوص اختياري</span></div>
+        </div>
+      </article>
+      <article class="card np" id="npPud">
+        <div class="np-art">
+          <svg viewBox="0 0 220 220" role="img" aria-label="علبة فيها كيكة بودنق بنانا طرية وعليها طبقة شوكولاتة كرنشي">
+            <ellipse cx="110" cy="200" rx="70" ry="8" fill="#002E40" opacity=".12"/>
+            <path d="M40 100 H180 L172 194 H48 Z" fill="#002E40"/>
+            <g class="np-cake">
+              <path d="M54 124 H166 V182 Q110 188 54 182 Z" fill="#F3C56B"/>
+              <g fill="#C98A2E" opacity=".7"><circle cx="72" cy="150" r="2.4"/><circle cx="96" cy="168" r="2"/><circle cx="122" cy="146" r="2.6"/><circle cx="148" cy="166" r="2.2"/><circle cx="84" cy="138" r="1.8"/><circle cx="140" cy="140" r="1.8"/></g>
+            </g>
+            <g class="np-choc">
+              <path d="M54 112 Q66 106 78 112 T102 112 T126 112 T150 112 T166 112 V130 Q154 136 140 130 T112 132 T84 130 T54 130 Z" fill="#4A2817"/>
+              <g fill="#7A4A2A"><rect x="62" y="110" width="7" height="5" rx="1.5" transform="rotate(-20 65 112)"/><rect x="90" y="108" width="8" height="5" rx="1.5" transform="rotate(16 94 110)"/><rect x="118" y="110" width="7" height="5" rx="1.5" transform="rotate(-12 121 112)"/><rect x="144" y="107" width="8" height="5" rx="1.5" transform="rotate(24 148 109)"/></g>
+              <g fill="#FCC014"><circle cx="76" cy="120" r="1.8"/><circle cx="106" cy="122" r="1.6"/><circle cx="132" cy="119" r="1.8"/><circle cx="156" cy="122" r="1.5"/></g>
+            </g>
+            <path class="np-lid" d="M34 88 H186 V100 H34 Z" fill="#FCC014" stroke="#002E40" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M150 34 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z" fill="#FCC014" stroke="#002E40" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M60 52 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FBE9CA" stroke="#002E40" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="lbl">المنتج المقترح 02 · يُؤكل بالملعقة</div>
+          <h3>بودنق كيك بنانا</h3>
+          <p>مو بودنق كريمة. كيكة بنانا طرية ورطبة بنفس فكرة الشوكولاتة بودنق كيك، وعليها طبقة شوكولاتة كرنشي، وتُقدّم في علبة.</p>
+          <ul>
+            <li>نفس عجينة البنانا الأساسية، بس تنخبز أرطب.</li>
+            <li>طبقة الكرنش تعطي قرمشة تفرّقه عن أي بودنق في السوق.</li>
+            <li>العلبة تمشي مع التوصيل والطلبات المسبقة وتنحفظ في الثلاجة.</li>
+          </ul>
+          <div class="tags"><span class="tag y">كيك بنانا طري</span><span class="tag">شوكولاتة كرنشي</span><span class="tag">يُقدّم في علبة</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="np-why" id="npWhy">
+      <span><b>نفس العجينة</b> بدون خط إنتاج جديد</span>
+      <span><b>نستفيد من الأطراف</b> بدل الهدر</span>
+      <span><b>سبب زيارة</b> في الصيف والمساء</span>
+      <span>السعر والتكلفة نحسبها <b>بعد التجربة</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- 15 الخلاصة -->
 <section class="sec t-cream" id="next" data-title="الخلاصة والخطوة الجاية">
   <div class="wrap">
     <div class="head">
-      <span class="kicker"><span class="n">14</span>الخلاصة والخطوة الجاية</span>
+      <span class="kicker"><span class="n">15</span>الخلاصة والخطوة الجاية</span>
       <h2 class="title">أربع قرارات <span class="hl">قبل الافتتاح</span></h2>
     </div>
     <div class="grid4" id="decisions"></div>
@@ -1469,6 +1575,15 @@ function defs(){ return {
     tl => tl.from('#gap .tbl-wrap', {opacity:0, y:20, duration:.4}).from($$('#gapTbl tbody tr'), {opacity:0, x:20, stagger:.06, duration:.35}, .1),
     seq(up('#gap .profit-hero', {scale:.92, y:0, ease:'back.out(1.6)'}), counts('#gProfit')),
     seq(up('#gap .kpis .kpi, #gap .grid2 > div:last-child > p'), counts('#gap .kpis'))
+  ],
+  newprod: [head, lead,
+    tl => tl.from('#npIce', {opacity:0, y:40, duration:.55, ...E})
+            .from('#npIce .np-swirl', {y:-40, opacity:0, duration:.6, ease:'back.out(1.8)'}, .2)
+            .from($$('#npIce .np-crumbs rect'), {y:-30, opacity:0, stagger:.05, duration:.4, ease:'bounce.out'}, .55),
+    tl => tl.from('#npPud', {opacity:0, y:40, duration:.55, ...E})
+            .from('#npPud .np-lid', {y:-40, rotate:-8, opacity:0, transformOrigin:'50% 100%', duration:.6, ease:'back.out(1.8)'}, .2)
+            .from('#npPud .np-choc', {y:-24, opacity:0, duration:.5, ease:'bounce.out'}, .5),
+    up('#npWhy span', {scale:.7, y:0, stagger:.08, ease:'back.out(2)'})
   ],
   next: [head, ...$$('#decisions .card').map(c => up(c, {y:50, ease:'back.out(1.4)'})),
     up('.slogans span', {scale:.6, y:0, stagger:.08, ease:'back.out(2)'}),
