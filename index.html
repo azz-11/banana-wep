@@ -1,0 +1,1738 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بنانا · دراسة السوق والربح</title>
+<meta name="description" content="دراسة سوق البنانا بريد في جدة، ونموذج التكاليف والتعادل والربح لبنانا.">
+<meta name="theme-color" content="#002E40">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+/* ============ الهوية ============ */
+:root{
+  --navy:#002E40; --yellow:#FCC014; --cream:#FBE9CA; --toast:#FDB303;
+  --paper:#FFF6E6; --navy-2:#0A3B50; --navy-3:#13506A;
+  --ink:var(--navy); --muted:rgba(0,46,64,.66); --line:rgba(0,46,64,.16);
+  --r:22px; --ease:cubic-bezier(.22,1,.36,1);
+  /* الباترنات: لو حطيتوا ملفات الهوية في assets/ تحل محل البدائل */
+  --pat-dots: url("assets/pattern-dots.svg"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23002E40'%3E%3Cellipse cx='24' cy='30' rx='7' ry='5' transform='rotate(-20 24 30)'/%3E%3Cellipse cx='96' cy='18' rx='4' ry='3'/%3E%3Cellipse cx='130' cy='70' rx='8' ry='5.5' transform='rotate(35 130 70)'/%3E%3Cellipse cx='60' cy='92' rx='5' ry='4'/%3E%3Cellipse cx='20' cy='128' rx='3.5' ry='2.5'/%3E%3Cellipse cx='104' cy='132' rx='6.5' ry='4.5' transform='rotate(-40 104 132)'/%3E%3Cellipse cx='150' cy='150' rx='3' ry='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  --pat-letters: url("assets/pattern-letters.svg"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='90'%3E%3Ctext x='10' y='38' font-family='Nunito,Arial' font-weight='900' font-size='30' fill='%23002E40' fill-opacity='.06'%3EBANANA%3C/text%3E%3Ctext x='170' y='82' font-family='Nunito,Arial' font-weight='900' font-size='30' fill='%23002E40' fill-opacity='.06'%3EBANANA%3C/text%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+.lat{font-family:'Nunito','Baloo Bhaijaan 2',sans-serif;font-weight:900;direction:ltr;unicode-bidi:isolate}
+.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.15;font-weight:800}
+p{margin:0}
+
+/* ============ الأقسام ============ */
+main{position:relative}
+.sec{position:relative;container-type:inline-size;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+.wrap{position:relative;z-index:2;width:100%;max-width:1320px;margin:0 auto;
+  padding:clamp(72px,8cqi,130px) clamp(16px,5cqi,80px);font-size:clamp(15px,.55cqi + 10px,19px)}
+.t-cream{background:var(--cream);color:var(--navy)}
+.t-paper{background:var(--paper);color:var(--navy)}
+.t-navy{background:var(--navy);color:var(--cream);--muted:rgba(251,233,202,.72);--line:rgba(251,233,202,.18)}
+.t-yellow{background:var(--yellow);color:var(--navy);--muted:rgba(0,46,64,.72);--line:rgba(0,46,64,.2)}
+.t-cream::before,.t-paper::before{content:"";position:absolute;inset:0;background:var(--pat-letters);background-size:320px 90px;pointer-events:none}
+
+.kicker{display:inline-flex;align-items:center;gap:.6em;font-weight:700;font-size:.82em;padding:.28em .9em .28em .5em;border-radius:99px;background:var(--navy);color:var(--yellow);margin-bottom:1em}
+.kicker .n{background:var(--yellow);color:var(--navy);border-radius:99px;padding:0 .55em;font-family:Nunito;font-weight:900}
+.t-navy .kicker{background:var(--yellow);color:var(--navy)}
+.t-navy .kicker .n{background:var(--navy);color:var(--yellow)}
+.t-yellow .kicker{background:var(--navy);color:var(--cream)}
+h2.title{font-size:clamp(30px,4.4cqi,66px);letter-spacing:-.01em;max-width:18ch}
+.lead{font-size:1.12em;color:var(--muted);max-width:62ch;margin-top:.7em}
+/* شريط التحديد: محسوب على خط القاعدة لخط Baloo Bhaijaan 2 (الصعود 1.08em) عشان يجلس خلف جسم الحروف بالضبط */
+.hl{--hl:var(--yellow);background:linear-gradient(var(--hl),var(--hl)) 0 .8em/100% .38em no-repeat;padding:0 .06em;margin:0 -.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.t-navy .hl{background:none;color:var(--yellow)}
+.t-yellow .hl{--hl:var(--cream)}
+.head{margin-bottom:clamp(24px,3.5cqi,52px)}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,3cqi,48px);align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8cqi,24px)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8cqi,24px)}
+@container (max-width:900px){.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}}
+@container (max-width:480px){.grid4{grid-template-columns:1fr}}
+
+.card{background:var(--paper);color:var(--navy);border-radius:var(--r);padding:clamp(16px,2cqi,28px);box-shadow:0 1px 0 rgba(0,46,64,.06),0 18px 40px -28px rgba(0,46,64,.45);position:relative}
+.t-navy .card{background:var(--navy-2);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(251,233,202,.08)}
+.t-yellow .card{background:var(--paper)}
+.card h3{font-size:1.2em;margin-bottom:.35em}
+.muted{color:var(--muted)}
+.small{font-size:.86em}
+.tag{display:inline-block;font-size:.72em;font-weight:700;padding:.05em .6em;border-radius:99px;background:rgba(0,46,64,.08)}
+.t-navy .tag{background:rgba(251,233,202,.12)}
+.tag.y{background:var(--yellow);color:var(--navy)}
+
+/* أرقام كبيرة */
+.big{font-size:clamp(44px,7.2cqi,110px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.mid{font-size:clamp(26px,3.2cqi,44px);font-weight:800;line-height:1.05}
+.unit{font-size:.4em;font-weight:600;margin-inline-start:.2em;opacity:.8}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@container (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{border-radius:18px;padding:14px 16px;background:rgba(0,46,64,.06)}
+.t-navy .kpi{background:rgba(251,233,202,.07)}
+.kpi .l{font-size:.8em;color:var(--muted)}
+.kpi .v{font-size:clamp(20px,2.1cqi,30px);font-weight:800;line-height:1.2}
+
+/* أزرار */
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:2px solid currentColor;background:transparent;border-radius:99px;padding:.3em 1em;font-weight:700;cursor:pointer;transition:background .25s,color .25s,transform .2s;font-size:.92em}
+.pill:hover{transform:translateY(-1px)}
+.pill.on{background:var(--navy);color:var(--yellow);border-color:var(--navy)}
+.t-navy .pill.on{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+.pill:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--toast);outline-offset:2px}
+
+/* مدخلات */
+.inp{width:5.4em;background:rgba(0,46,64,.06);border:1.5px solid transparent;border-radius:10px;padding:.15em .45em;text-align:center;font-weight:700;direction:ltr;transition:border-color .2s,background .2s}
+.inp:hover{border-color:var(--line)}
+.inp:focus{border-color:var(--toast);background:#fff;outline:none}
+.t-navy .inp{background:rgba(251,233,202,.1)}
+.t-navy .inp:focus{background:var(--navy);}
+.inp::-webkit-inner-spin-button{opacity:.4}
+input[type=range]{--fill:var(--yellow);--rest:rgba(0,46,64,.15);-webkit-appearance:none;appearance:none;width:100%;height:10px;margin:10px 0;border-radius:99px;cursor:pointer;direction:rtl;
+  background:linear-gradient(to left,var(--fill) var(--p,0%),var(--rest) var(--p,0%))}
+.t-navy input[type=range]{--rest:rgba(251,233,202,.18)}
+.t-yellow input[type=range]{--fill:var(--navy);--rest:rgba(0,46,64,.18)}
+input[type=range]::-webkit-slider-runnable-track{height:10px;background:transparent}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--navy);border:4px solid var(--yellow);margin-top:-8px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.t-navy input[type=range]::-webkit-slider-thumb{background:var(--yellow);border-color:var(--navy)}
+input[type=range]::-moz-range-track{height:10px;background:transparent}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--navy);border:4px solid var(--yellow)}
+.slider{display:grid;gap:4px}
+.slider .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700}
+
+/* أشرطة */
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(120px,15em) 1fr auto;gap:14px;align-items:center}
+.bar .nm{font-weight:700;line-height:1.25}
+.bar .nm small{display:block;font-weight:500;color:var(--muted);font-size:.78em}
+.bar .tr{height:clamp(20px,2.2cqi,30px);border-radius:99px;background:rgba(0,46,64,.07);overflow:hidden;position:relative}
+.t-navy .bar .tr{background:rgba(251,233,202,.08)}
+.bar .fl{height:100%;width:0;border-radius:99px;background:var(--navy);transform-origin:right center;transition:width .7s var(--ease)}
+.t-navy .bar .fl{background:var(--cream)}
+.bar .vl{font-weight:800;min-width:4.6em;text-align:left}
+.bar.me .fl{background:var(--yellow)}
+.bar.me .nm{color:var(--yellow)}
+.t-cream .bar.me .nm,.t-paper .bar.me .nm{color:var(--navy)}
+.bar.me .vl{color:var(--yellow)}
+.t-cream .bar.me .vl{color:var(--navy)}
+.bar.dim{opacity:.55}
+@container (max-width:600px){.bar{grid-template-columns:1fr auto;gap:4px 10px}.bar .nm{grid-column:1/-1}.bar .tr{grid-column:1}}
+
+/* جداول */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:.6em .7em;text-align:right;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.82em;color:var(--muted);font-weight:700;white-space:nowrap}
+td.num,th.num{text-align:center}
+
+/* الشريط العلوي */
+.topbar{position:fixed;top:12px;inset-inline:12px;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+.topbar>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:8px;background:var(--navy);color:var(--yellow);border-radius:99px;padding:6px 14px;text-decoration:none;font-size:15px;box-shadow:0 8px 24px -10px rgba(0,0,0,.4)}
+.brand .lat{font-size:16px;letter-spacing:.04em}
+.brand img{height:22px;display:block}
+.tools{display:flex;gap:6px;background:var(--navy);border-radius:99px;padding:5px;box-shadow:0 8px 24px -10px rgba(0,0,0,.4)}
+.btn{border:0;background:transparent;color:var(--cream);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:rgba(251,233,202,.12)}
+.btn.y{background:var(--yellow);color:var(--navy)}
+.btn svg{width:16px;height:16px}
+@media (max-width:560px){.btn .tx{display:none}.brand .ar{display:none}}
+.menu{position:fixed;top:64px;left:12px;z-index:60;background:var(--navy);color:var(--cream);border-radius:20px;padding:10px;width:min(300px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;display:none;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.menu.open{display:block}
+.menu a{display:flex;gap:10px;padding:7px 10px;border-radius:12px;text-decoration:none;font-weight:600}
+.menu a:hover,.menu a.cur{background:rgba(252,192,20,.16);color:var(--yellow)}
+.menu a .n{font-family:Nunito;font-weight:900;color:var(--yellow);min-width:1.6em}
+.progress{position:fixed;bottom:0;right:0;height:5px;width:100%;z-index:55;background:rgba(0,46,64,.12);pointer-events:none}
+.progress i{display:block;height:100%;width:0;background:var(--yellow);box-shadow:0 0 0 1px var(--navy);transition:width .25s linear}
+.toast-msg{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--navy);color:var(--yellow);padding:8px 18px;border-radius:99px;font-weight:700;z-index:70;opacity:0;transition:.35s var(--ease);pointer-events:none;font-size:14px}
+.step-hint{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:57;display:flex;gap:8px;align-items:center;background:var(--navy);color:var(--yellow);border:2px solid var(--yellow);border-radius:99px;padding:5px 16px;font:800 14px 'Baloo Bhaijaan 2',sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.step-hint.show{opacity:.92;pointer-events:auto}
+.step-hint .n{color:var(--cream);font-weight:700}
+body.slides .step-hint{bottom:20px}
+.toast-msg{bottom:64px}
+.toast-msg.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ============ وضع الشرائح ============ */
+body.slides{overflow:hidden;background:#001c28}
+body.slides main{position:fixed;inset:0}
+body.slides .sec{position:absolute;left:50%;top:50%;width:1600px;height:900px;min-height:0;display:none;transform-origin:center center;border-radius:6px}
+body.slides .sec.on{display:flex}
+body.slides .sec .wrap{padding:56px 88px;max-width:none;transform-origin:center center}
+body.slides .progress{height:6px}
+.slide-nav{position:fixed;bottom:16px;left:16px;z-index:56;display:none;gap:6px}
+body.slides .slide-nav{display:flex}
+.slide-nav button{width:40px;height:40px;border-radius:50%;border:0;background:var(--navy);color:var(--yellow);cursor:pointer;font-size:18px;box-shadow:0 0 0 2px var(--yellow)}
+.slide-count{position:fixed;bottom:22px;right:20px;z-index:56;color:var(--cream);font-family:Nunito;font-weight:900;font-size:13px;display:none;opacity:.8}
+body.slides .slide-count{display:block}
+
+/* ============ 1 الغلاف ============ */
+#cover{background:var(--yellow);color:var(--navy);text-align:center}
+#cover .wrap{display:flex;flex-direction:column;align-items:center}
+.spots{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.spot,.sauce,.check circle{transform-box:fill-box;transform-origin:center}
+.logo-box{position:relative;display:grid;place-items:center;margin-bottom:clamp(16px,2.5cqi,36px)}
+.wordmark{font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(64px,15cqi,230px);line-height:.9;letter-spacing:.02em;direction:ltr;color:var(--navy);position:relative}
+.wordmark-ar{font-size:clamp(28px,4.6cqi,70px);font-weight:800;line-height:1;margin-top:.12em}
+.logo-img{max-width:min(80cqi,720px);height:auto;display:block}
+.banana-vec{position:absolute;width:min(30cqi,260px);inset-inline-end:-6%;top:-30%;pointer-events:none}
+.cover-line{font-size:clamp(22px,3.2cqi,46px);font-weight:800;max-width:24ch;line-height:1.3;background:var(--navy);color:var(--cream);padding:.35em .9em .45em;border-radius:24px;margin-top:.4em}
+.cover-line .y{color:var(--yellow)}
+.cover-tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:clamp(18px,2.5cqi,34px)}
+.cover-tags span{background:var(--cream);border-radius:99px;padding:.2em 1em;font-weight:700}
+.scroll-hint{margin-top:clamp(24px,4cqi,60px);font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.8;font-size:.9em}
+.scroll-hint i{width:2px;height:36px;background:var(--navy);border-radius:2px;animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+body.slides .scroll-hint{display:none}
+
+/* ============ 2 الخريطة ============ */
+.map-card{background:var(--paper);border-radius:28px;padding:10px;position:relative;box-shadow:0 30px 60px -40px rgba(0,46,64,.6)}
+.map-svg{width:100%;height:auto;display:block;max-height:74vh}
+body.slides .map-svg{max-height:690px}
+.pin{cursor:pointer}
+.map-svg,.box-svg,.cup-svg{direction:ltr}
+.pin .pinhead{transition:transform .25s var(--ease);transform-box:fill-box;transform-origin:50% 100%}
+.pin:hover .pinhead,.pin.act .pinhead{transform:scale(1.18)}
+.pin text{font-family:'Baloo Bhaijaan 2';font-weight:700;font-size:13px;fill:var(--navy);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.shop-panel{min-height:220px}
+.shop-panel .placeholder{color:var(--muted)}
+.shop-item{padding:.7em 0;border-bottom:1px dashed var(--line)}
+.shop-item:last-child{border:0}
+.shop-item b{font-size:1.08em}
+.facts{display:grid;gap:10px;margin-top:16px}
+.fact{display:flex;gap:12px;align-items:flex-start;background:var(--navy);color:var(--cream);border-radius:18px;padding:12px 16px}
+.fact .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--yellow);margin-top:.45em;box-shadow:inset -3px -2px 0 rgba(0,46,64,.4)}
+
+/* ============ 3 الشريحة ============ */
+.range-note{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}
+.gap-callout{background:var(--yellow);color:var(--navy);border-radius:var(--r);padding:16px 22px;font-weight:700;display:flex;align-items:center;gap:16px;margin-top:22px}
+.gap-callout .mid{color:var(--navy)}
+
+/* ============ 4 البوكس ============ */
+.box-svg{width:100%;height:auto;display:block;overflow:visible}
+
+/* ============ 5 القهوة ============ */
+.cup-svg{width:100%;max-width:420px;height:auto;display:block;margin:auto;overflow:visible}
+.cup-svg text{font-family:'Baloo Bhaijaan 2';font-weight:700}
+.offer{position:relative;border:3px dashed var(--navy);background:var(--paper)}
+.stamp{position:absolute;top:-14px;left:16px;background:var(--navy);color:var(--yellow);font-weight:800;padding:.1em .8em;border-radius:8px;transform:rotate(-4deg);font-size:.9em}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* ============ 6 التجربة ============ */
+.xp td{font-size:1.02em}
+.xp td:first-child{font-weight:800;white-space:nowrap}
+.xp td.me{background:rgba(252,192,20,.25);font-weight:700}
+.xp th.me{color:var(--navy)}
+.check{width:22px;height:22px;vertical-align:-5px;margin-inline-end:6px;flex:none}
+.check path{stroke:var(--navy);stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.check circle{fill:var(--yellow)}
+
+/* ============ 7 التكاليف ============ */
+.cost-rows{display:grid;gap:8px}
+.cost-row{display:grid;grid-template-columns:16px 1fr auto;gap:10px;align-items:center;padding:8px 12px;border-radius:14px;background:rgba(251,233,202,.06)}
+.cost-row .sw{width:14px;height:14px;border-radius:4px}
+.stack{display:flex;height:clamp(54px,6cqi,84px);border-radius:18px;overflow:hidden;gap:3px;background:rgba(251,233,202,.06)}
+.stack .seg{height:100%;transition:flex-grow .7s var(--ease);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy);font-size:.85em;overflow:hidden;white-space:nowrap;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.86em}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.model-tabs .pill{font-size:1.02em;padding:.35em 1.3em}
+
+/* ============ 8 الأصول ============ */
+.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.asset{background:var(--paper);border-radius:18px;padding:14px;display:grid;gap:6px;box-shadow:0 12px 30px -24px rgba(0,46,64,.6)}
+.asset .ic{width:44px;height:44px;border-radius:14px;background:var(--yellow);display:grid;place-items:center}
+.asset .ic svg{width:26px;height:26px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.asset .nm{font-weight:800;line-height:1.25;min-height:2.5em}
+.asset .f{display:flex;justify-content:space-between;align-items:center;font-size:.85em;gap:6px}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:14px}
+.months i{aspect-ratio:1;border-radius:50%;background:rgba(0,46,64,.1);position:relative;transition:background .3s}
+.months i.on{background:var(--navy)}
+.months i.part{background:linear-gradient(to left,var(--navy) var(--p),rgba(0,46,64,.1) var(--p))}
+
+/* ============ 9 المنتجات ============ */
+.prod td .pb{height:10px;border-radius:99px;background:var(--navy);transition:width .6s var(--ease);transform-origin:right}
+.prod tr.star td{background:rgba(0,46,64,.06)}
+.prod td.p{font-weight:800}
+.alert{display:flex;gap:12px;align-items:center;background:var(--navy);color:var(--yellow);border-radius:16px;padding:12px 16px;font-weight:700;margin-top:14px}
+.alert[hidden]{display:none}
+.alert svg{flex:none;width:26px;height:26px}
+.ok-note{margin-top:14px;font-weight:700}
+
+/* ============ 10 السيناريوهات ============ */
+.qty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.qty{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(251,233,202,.07);border-radius:14px;padding:8px 12px;font-size:.92em}
+@container (max-width:600px){.qty-grid{grid-template-columns:1fr 1fr}}
+.profit-hero{background:var(--yellow);color:var(--navy);border-radius:28px;padding:clamp(18px,2.4cqi,32px)}
+.profit-hero .neg{color:#8a1d00}
+.scen-bars .bar .fl{background:rgba(251,233,202,.55)}
+.scen-bars .bar.me .fl{background:var(--yellow)}
+.scen-bars .bar{grid-template-columns:minmax(110px,12em) 1fr auto}
+
+/* ============ 11 وين تروح 100 ============ */
+.split{display:flex;height:clamp(110px,13cqi,190px);border-radius:24px;overflow:hidden;gap:4px}
+.split .seg{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px;font-weight:800;transition:flex-grow .8s var(--ease);min-width:0;overflow:hidden}
+.split .seg .v{font-size:clamp(20px,2.6cqi,40px);line-height:1}
+.split .seg .l{font-size:.8em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.coins{display:grid;grid-template-columns:repeat(50,1fr);gap:4px;margin-top:16px}
+@container (max-width:800px){.coins{grid-template-columns:repeat(20,1fr)}}
+.coins i{aspect-ratio:1;border-radius:50%;transition:background .4s}
+
+/* ============ 12 الهدف ============ */
+.need{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.need .card{text-align:center}
+.need .ic{font-size:30px;line-height:1}
+@container (max-width:600px){.need{grid-template-columns:1fr}}
+
+/* ============ 13 الفجوة ============ */
+.gap-tbl td,.gap-tbl th{border-color:rgba(251,233,202,.14)}
+.gap-tbl td.up{color:var(--yellow);font-weight:800}
+.delta{display:inline-block;background:var(--yellow);color:var(--navy);border-radius:99px;padding:.05em .7em;font-weight:800;font-size:.9em}
+.ref{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+/* ============ 14 الخلاصة ============ */
+#next{flex-direction:column;justify-content:center}
+.dec{display:flex;flex-direction:column;gap:8px;border-top:6px solid var(--yellow)}
+.dec .no{font-family:Nunito;font-weight:900;font-size:2.2em;line-height:1;color:var(--yellow);-webkit-text-stroke:1.5px var(--navy)}
+.dec h3{font-size:1.15em}
+.slogans{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}
+.slogans span{background:var(--navy);color:var(--cream);border-radius:99px;padding:.25em 1em;font-weight:700}
+.slogans .lat{font-weight:900}
+.wave{position:absolute;bottom:0;left:0;width:200%;height:clamp(80px,10cqi,150px);z-index:1;pointer-events:none}
+details{margin-top:18px;background:rgba(0,46,64,.06);border-radius:16px;padding:10px 16px}
+details summary{cursor:pointer;font-weight:800}
+details ul{margin:.5em 0 0;padding-inline-start:1.2em}
+.footer-pad{height:clamp(70px,9cqi,140px)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- الشريط العلوي -->
+<div class="topbar">
+  <a class="brand" href="#cover" aria-label="بنانا: الرجوع للغلاف">
+    <img src="assets/logo-mark.svg" alt="" onerror="this.remove()">
+    <span class="lat">BANANA</span><span class="ar">· دراسة السوق والربح</span>
+  </a>
+  <div class="tools">
+    <button class="btn" id="btnMenu" aria-expanded="false" aria-controls="menu" title="الأقسام">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span class="tx">الأقسام</span></button>
+    <button class="btn" id="btnReset" title="الأرقام الأصلية">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span class="tx">الأرقام الأصلية</span></button>
+    <button class="btn" id="btnStep" aria-pressed="true" title="خطوة بخطوة أو تلقائي">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h4v-4h4v-4h4V6h4"/></svg><span class="tx" id="stepTx">خطوة بخطوة</span></button>
+    <button class="btn y" id="btnMode" title="بدّل بين الشرائح والسكرول (S)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg><span class="tx" id="modeTx">عرض شرائح</span></button>
+  </div>
+</div>
+<nav class="menu" id="menu" aria-label="الأقسام"></nav>
+
+<main id="main">
+
+<!-- 1 الغلاف -->
+<section class="sec" id="cover" data-title="الغلاف">
+  <svg class="spots" id="spots" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="logo-box" id="logoBox">
+      <img class="banana-vec" src="assets/banana.svg" alt="" onerror="this.remove()">
+      <img class="logo-img" id="logoImg" src="assets/logo.svg" alt="بنانا" onload="document.getElementById('wordmark').hidden=true" onerror="this.remove()">
+      <div id="wordmark">
+        <div class="wordmark">BANANA</div>
+        <div class="wordmark-ar">بنانا</div>
+      </div>
+    </div>
+    <p class="cover-line" id="coverLine">ما فيه محل متخصص بالبنانا بريد في جدة… <span class="y">لين الحين</span></p>
+    <div class="cover-tags" id="coverTags">
+      <span class="lat">Spotted and proud.</span>
+      <span>دراسة السوق في جدة</span>
+      <span>التكاليف والتعادل والربح</span>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span>انزل</span><i></i></div>
+  </div>
+</section>
+
+<!-- 2 السوق -->
+<section class="sec t-cream" id="market" data-title="السوق في جدة">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker"><span class="n">02</span>السوق في جدة</span>
+      <h2 class="title">كلهم يبيعونه <span class="hl">صنف جانبي</span></h2>
+      <p class="lead">بحثت في قوقل ماب وتطبيق نينجا ومواقع المتاجر. اللي يبيعون البنانا بريد كافيهات ومخابز، وكل واحد عنده شريحة بنكهة وحدة. مرّر على الدبابيس تشوف المحلات.</p>
+    </div>
+    <div class="grid2">
+      <div class="map-card">
+        <svg class="map-svg" id="map" viewBox="0 0 400 560" role="img" aria-label="خريطة تقريبية لأحياء جدة فيها المحلات اللي تبيع بنانا بريد"></svg>
+      </div>
+      <div>
+        <div class="card shop-panel" id="shopPanel" aria-live="polite"></div>
+        <div class="facts" id="facts">
+          <div class="fact"><span class="dot"></span><div><b>ولا محل متخصص</b> بالبنانا بريد، لا في قوقل ماب ولا في تطبيقات التوصيل.</div></div>
+          <div class="fact"><span class="dot"></span><div>غالباً <b>شريحة بنكهة وحدة</b>، بدون صوصات وبدون تغليف خاص.</div></div>
+          <div class="fact"><span class="dot"></span><div><b>ما أحد يبيع بوكس</b> فيه كيك مع صوصات مثل بوكس اللمّة.</div></div>
+          <div class="fact"><span class="dot"></span><div>الكومبو موجود بس <b>كعرض مؤقت</b> عند محمصة سرو.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 الشريحة -->
+<section class="sec t-navy" id="slice" data-title="سعر الشريحة">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker"><span class="n">03</span>مسطرة سعر الشريحة</span>
+      <h2 class="title">السوق يبيع الشريحة بين <span class="hl n">12</span> و<span class="hl n">22</span> ريال</h2>
+      <p class="lead">الأسعار من تطبيق نينجا ومواقع المتاجر، وسعر الفرع غالباً أقل. المحلات الباهتة أسعارها غير مؤكدة.</p>
+    </div>
+    <div class="bars" id="sliceBars"></div>
+    <div class="gap-callout" id="sliceGap"></div>
+  </div>
+</section>
+
+<!-- 4 البوكس -->
+<section class="sec t-paper" id="boxes" data-title="القوالب وبوكس اللمّة">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker"><span class="n">04</span>القوالب مقابل بوكس اللمّة</span>
+      <h2 class="title">المنافس يبيع <span class="hl">قالب</span>، وبنانا تبيع <span class="hl">لمّة</span></h2>
+      <p class="lead">قطع بنانا مع 3 صوصات في علبة درج كحلية بنافذة. ما لقيت أحد في جدة يبيع شي يشبهه.</p>
+    </div>
+    <div class="grid2">
+      <div>
+        <svg class="box-svg" id="boxSvg" viewBox="0 0 580 360" role="img" aria-label="رسم لعلبة درج تنفتح ويطلع منها 3 صوصات"></svg>
+        <p class="muted small" style="text-align:center;margin-top:6px">رسم توضيحي للعلبة. حطوا صور العلبة الحقيقية مكانه إذا تبون.</p>
+      </div>
+      <div>
+        <div class="bars" id="boxBars"></div>
+        <p class="small muted" style="margin-top:12px">نمق كافيه يبيع بوكسات «جمعات» لأصناف ثانية بأسعار توصل 129 ريال.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 القهوة -->
+<section class="sec t-yellow" id="coffee" data-title="قهوة اليوم والكومبو">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker"><span class="n">05</span>قهوة اليوم والكومبو</span>
+      <h2 class="title">كوب بنانا بنفس سعر <span class="hl">ستاربكس</span></h2>
+      <p class="lead">سعر قهوة اليوم في جدة بين 9 و15 ريال، وستاربكس 7 بعرض على كل المملكة.</p>
+    </div>
+    <div class="grid2">
+      <svg class="cup-svg" id="cupSvg" viewBox="0 0 420 400" role="img" aria-label="كوب يتعبّى لين سعر قهوة بنانا، وجنبه خطوط أسعار المنافسين"></svg>
+      <div style="display:grid;gap:16px">
+        <div class="vs">
+          <div class="card"><div class="small muted">كومبو بنانا (ثابت)</div><div class="mid"><span class="n" id="cbMe"></span><span class="unit">ريال</span></div><div class="small">قطعة + قهوة، بالاسم وطول السنة</div></div>
+          <div class="card offer" id="soroCard"><span class="stamp">عرض مؤقت</span><div class="small muted">محمصة سرو</div><div class="mid"><span class="n">15</span><span class="unit">ريال</span></div><div class="small">بنانا بريد مع قهوة اليوم</div></div>
+        </div>
+        <div class="card">
+          <h3>لتر القهوة</h3>
+          <div class="bars" id="literBars"></div>
+          <p class="small muted" style="margin-top:8px">جليزد ومنؤشة وشقفة: بوكس لتر بين 39 و46، وآدم كافيه جالون 1.2 لتر بـ49.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 التجربة -->
+<section class="sec t-cream" id="experience" data-title="مقارنة التجربة">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker"><span class="n">06</span>مقارنة التجربة</span>
+      <h2 class="title">السعر أقل، <span class="hl">والتجربة أكبر</span></h2>
+    </div>
+    <div class="card tbl-wrap" style="padding:6px 10px">
+      <table class="xp" id="xpTbl"></table>
+    </div>
+  </div>
+</section>
+
+<!-- 7 التكاليف -->
+<section class="sec t-navy" id="costs" data-title="التكاليف">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker"><span class="n">07</span>التكاليف الثابتة</span>
+      <h2 class="title">كم يكلّف <span class="hl" id="costModelName">المحل</span> <span id="costPer">كل شهر</span>؟</h2>
+      <p class="lead">اختر النموذج، وعدّل أي بند. كل الأقسام بعده تتحدث على طول.</p>
+    </div>
+    <div class="pills model-tabs" id="modelTabs" role="tablist" style="margin-bottom:22px"></div>
+    <div class="grid2">
+      <div>
+        <div class="cost-rows" id="costRows"></div>
+      </div>
+      <div>
+        <div class="small muted">المجموع</div>
+        <div class="big" style="color:var(--yellow)"><span class="n" data-count id="fixedTotal"></span><span class="unit">ريال</span></div>
+        <div class="muted" id="fixedSub" style="margin:6px 0 18px"></div>
+        <div class="stack" id="costStack"></div>
+        <div class="legend" id="costLegend"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 الأصول -->
+<section class="sec t-cream" id="assets" data-title="الأصول والاسترداد">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker"><span class="n">08</span>الأصول والاسترداد</span>
+      <h2 class="title">رأس المال يرجع خلال <span class="hl"><span class="n" data-count id="pbHead"></span> شهور</span></h2>
+      <p class="lead" id="assetsLead"></p>
+    </div>
+    <div class="grid2">
+      <div class="assets" id="assetGrid"></div>
+      <div class="card">
+        <div class="kpis" style="grid-template-columns:1fr 1fr">
+          <div class="kpi"><div class="l">رأس المال</div><div class="v"><span class="n" data-count id="capTotal"></span> <span class="small">ريال</span></div></div>
+          <div class="kpi"><div class="l">الإهلاك الشهري</div><div class="v"><span class="n" data-count id="deprTotal"></span> <span class="small">ريال</span></div></div>
+        </div>
+        <div style="margin-top:18px" class="small muted">عداد الشهور لين يرجع رأس المال</div>
+        <div class="big"><span class="n" id="pbCounter"></span><span class="unit">شهر</span></div>
+        <div class="months" id="months" aria-hidden="true"></div>
+        <p class="small muted" style="margin-top:12px">الاسترداد = رأس المال ÷ (الربح الشهري + الإهلاك). كل دائرة شهر.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 المنتجات -->
+<section class="sec t-yellow" id="products" data-title="المنتجات وربح الوحدة">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker"><span class="n">09</span>المنتجات وربح الوحدة</span>
+      <h2 class="title">البوكس الكبير <span class="hl">نجم المحل</span></h2>
+      <p class="lead">عدّل السعر (شامل الضريبة) أو التكلفة، وشوف ربح كل وحدة. أسعار الفعالية للقطعة والقهوة والكومبو أعلى.</p>
+    </div>
+    <div class="card tbl-wrap" style="padding:6px 10px">
+      <table class="prod" id="prodTbl"></table>
+    </div>
+    <div class="alert" id="comboAlert" hidden role="alert">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
+      <span id="comboAlertTx"></span>
+    </div>
+    <p class="small ok-note" id="costNote">ملاحظة لازم تتأكد: القطعة داخل البوكس الكبير تكلفتها <span class="n">2.25</span> ريال، والقطعة المفردة <span class="n">4.50</span>.</p>
+  </div>
+</section>
+
+<!-- 10 السيناريوهات -->
+<section class="sec t-navy" id="scenarios" data-title="السيناريوهات">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker"><span class="n">10</span>السيناريوهات</span>
+      <h2 class="title">وش يصير لو تغيّر <span class="hl">البيع</span>؟</h2>
+      <p class="lead" id="scenLead"></p>
+    </div>
+    <div class="pills" id="scenBtns" style="margin-bottom:18px"></div>
+    <div class="grid2">
+      <div style="display:grid;gap:16px">
+        <div class="qty-grid" id="qtyGrid"></div>
+        <div class="slider" id="appsBox">
+          <div class="row"><span>نسبة البيع عبر التطبيقات</span><span class="n" id="appsVal"></span></div>
+          <input type="range" min="0" max="100" step="5" id="appsRange" aria-label="نسبة البيع عبر التطبيقات">
+          <div class="small muted">عمولة التطبيقات 22٪ من قيمة الطلب.</div>
+        </div>
+        <div class="card scen-bars"><div class="small muted" style="margin-bottom:8px" id="scenCmpTitle"></div><div class="bars" id="scenCmp"></div></div>
+      </div>
+      <div style="display:grid;gap:14px">
+        <div class="profit-hero">
+          <div class="small" style="font-weight:700" id="profitLbl"></div>
+          <div class="big"><span class="n" data-count id="profitBig"></span><span class="unit">ريال</span></div>
+        </div>
+        <div class="kpis" style="grid-template-columns:1fr 1fr">
+          <div class="kpi"><div class="l">البيع اليومي</div><div class="v"><span class="n" data-count id="kSales"></span> <span class="small">ريال</span></div></div>
+          <div class="kpi"><div class="l">يبقى من كل 100 ريال</div><div class="v"><span class="n" data-count data-d="1" id="kPer"></span> <span class="small">ريال</span></div></div>
+          <div class="kpi"><div class="l">التعادل اليومي</div><div class="v"><span class="n" data-count id="kBe"></span> <span class="small">ريال</span></div></div>
+          <div class="kpi"><div class="l" id="kPbL">الاسترداد</div><div class="v"><span class="n" id="kPb"></span> <span class="small" id="kPbU">شهر</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 وين تروح 100 -->
+<section class="sec t-paper" id="split" data-title="وين تروح 100 ريال">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker"><span class="n">11</span>وين تروح 100 ريال</span>
+      <h2 class="title">من كل 100 ريال يبقى لكم <span class="hl"><span class="n" data-count data-d="1" id="spProfit"></span> ريال</span></h2>
+      <p class="lead" id="spLead"></p>
+    </div>
+    <div class="pills" id="spMode" style="margin-bottom:16px">
+      <button class="pill on" data-m="now">بالبيع الحالي</button>
+      <button class="pill" data-m="be">عند التعادل</button>
+    </div>
+    <div class="split" id="splitBar"></div>
+    <div class="coins" id="coins" aria-hidden="true"></div>
+    <div class="legend" id="splitLegend" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- 12 الهدف -->
+<section class="sec t-yellow" id="target" data-title="الهدف">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker"><span class="n">12</span>الهدف</span>
+      <h2 class="title">كم لازم تبيعون <span class="hl">يومياً</span>؟</h2>
+      <p class="lead" id="tgLead"></p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="slider">
+          <div class="row"><span id="tgLbl">الربح الشهري المستهدف</span><span><span class="n" id="tgVal"></span> ريال</span></div>
+          <input type="range" id="tgRange" step="500" aria-label="الربح المستهدف">
+        </div>
+        <div class="small muted" style="margin-top:18px">المبيعات اليومية اللازمة</div>
+        <div class="big"><span class="n" data-count id="tgSales"></span><span class="unit">ريال</span></div>
+        <div class="small muted" id="tgCmp" style="margin-top:6px"></div>
+      </div>
+      <div>
+        <div class="small" style="font-weight:700">يعني كل يوم تقريباً (بنفس مزيج السيناريو الحالي):</div>
+        <div class="need">
+          <div class="card"><div class="ic">◼︎</div><div class="mid"><span class="n" data-count id="nPcs"></span></div><div class="small muted">قطعة<br>(مفردة وداخل الكومبو)</div></div>
+          <div class="card"><div class="ic">☕︎</div><div class="mid"><span class="n" data-count id="nCups"></span></div><div class="small muted">كوب<br>(مفرد وداخل الكومبو)</div></div>
+          <div class="card"><div class="ic">▣</div><div class="mid"><span class="n" data-count id="nBox"></span></div><div class="small muted">بوكس / لتر / بضاعة<br>&nbsp;</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 فجوة الأسعار -->
+<section class="sec t-navy" id="gap" data-title="فجوة الأسعار">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker"><span class="n">13</span>فجوة الأسعار</span>
+      <h2 class="title">لو رفعتوا الأسعار <span class="hl">لمستوى السوق</span>؟</h2>
+      <p class="lead">سعر 11 للقطعة يقول للعميل إن بنانا «صنف رخيص»، وهذا عكس اللي تبنونه: محل متخصص بـ4 نكهات وعلبة درج وبوكس فيه صوصات.</p>
+    </div>
+    <div class="grid2">
+      <div style="display:grid;gap:18px">
+        <div class="slider">
+          <div class="row"><span>رفع الأسعار باتجاه السوق</span><span class="n" id="gRaiseV"></span></div>
+          <input type="range" id="gRaise" min="0" max="100" step="5" aria-label="نسبة رفع الأسعار لمستوى السوق">
+        </div>
+        <div class="slider">
+          <div class="row"><span>نقص الزبائن بسبب الرفع</span><span class="n" id="gDropV"></span></div>
+          <input type="range" id="gDrop" min="0" max="50" step="5" aria-label="نسبة نقص الزبائن">
+        </div>
+        <div class="ref" id="gRef">
+          <button class="pill" data-r="0" data-d="0">الأسعار الحالية</button>
+          <button class="pill" data-r="100" data-d="0">أسعار السوق</button>
+          <button class="pill" data-r="100" data-d="20">السوق + نقص 20٪</button>
+        </div>
+        <div class="tbl-wrap"><table class="gap-tbl" id="gapTbl"></table></div>
+      </div>
+      <div style="display:grid;gap:14px;align-content:start">
+        <div class="profit-hero">
+          <div class="small" style="font-weight:700" id="gLbl"></div>
+          <div class="big"><span class="n" data-count id="gProfit"></span><span class="unit">ريال</span></div>
+          <div style="margin-top:8px"><span class="delta" id="gDelta"></span></div>
+        </div>
+        <div class="kpis" style="grid-template-columns:1fr 1fr">
+          <div class="kpi"><div class="l">الربح بالأسعار الحالية</div><div class="v"><span class="n" data-count id="gNow"></span> <span class="small">ريال</span></div></div>
+          <div class="kpi"><div class="l">التعادل اليومي الجديد</div><div class="v"><span class="n" data-count id="gBe"></span> <span class="small">ريال</span></div></div>
+        </div>
+        <p class="small muted">أكبر فرق في الربح يجي من البوكسات ولتر القهوة، لأن أسعارها أقل بكثير من السوق.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 الخلاصة -->
+<section class="sec t-cream" id="next" data-title="الخلاصة والخطوة الجاية">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker"><span class="n">14</span>الخلاصة والخطوة الجاية</span>
+      <h2 class="title">أربع قرارات <span class="hl">قبل الافتتاح</span></h2>
+    </div>
+    <div class="grid4" id="decisions"></div>
+    <div class="slogans">
+      <span>الموز المنقّط دايماً أحلى</span>
+      <span>لا تحكم على الموزة من قشرتها</span>
+      <span>مخبوز بفن… ومقدّم بحب</span>
+      <span class="lat">@banana.ksa</span>
+    </div>
+    <details>
+      <summary>حدود الدراسة والمصادر</summary>
+      <ul class="small">
+        <li>الأسعار من تطبيق نينجا ومواقع المتاجر، وسعر الفرع غالباً أقل.</li>
+        <li>ما قدرت أتصفح إنستقرام وتيك توك، فممكن فيه أسر منتجة تبيع من البيت وما طلعت في البحث.</li>
+        <li>مدينة بريدي وأروانا ونودل واي غير مؤكدة، والخريطة تقريبية.</li>
+        <li>الحسبة ما تشمل الهدر، ورسوم الشبكة، والتسويق.</li>
+        <li>المصادر: قوقل ماب (29 نوفمبر 2026)، ونينجا، وsumrahcoffee.com، وlovnola.com، وfreeofbakery.com، ومنيوهات آدم ونمق وعنوان القهوة، وعرض ستاربكس (عكاظ)، وعرض سرو (تيك توك).</li>
+      </ul>
+    </details>
+    <div class="footer-pad"></div>
+  </div>
+  <svg class="wave" id="wave" viewBox="0 0 2400 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 C200 10 400 130 600 70 S1000 10 1200 70 S1600 130 1800 70 S2200 10 2400 70 V150 H0Z" fill="#FCC014"/>
+    <path d="M0 100 C200 50 400 150 600 100 S1000 50 1200 100 S1600 150 1800 100 S2200 50 2400 100 V150 H0Z" fill="#002E40"/>
+  </svg>
+</section>
+
+</main>
+
+<div class="slide-nav"><button id="sPrev" aria-label="الشريحة السابقة">→</button><button id="sNext" aria-label="الشريحة التالية">←</button></div>
+<div class="slide-count n" id="slideCount"></div>
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+<div class="toast-msg" id="toast" role="status"></div>
+<button class="step-hint" id="stepHint" aria-label="النقطة التالية"><span>التالي</span><span class="n" id="stepHintTx"></span><span aria-hidden="true">←</span></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ===================================================================
+   البيانات: نفس JSON ملف 01_banana_costs.md (قسم 8) حرفياً
+   =================================================================== */
+const RAW = {
+  "vat": 0.15, "app_commission": 0.22,
+  "items": {
+    "b": {"name": "قطعة بنانا", "price": 11, "cost": 4.5},
+    "c": {"name": "كوب قهوة 9 أونص", "price": 7, "cost": 3.5},
+    "k": {"name": "كومبو (قطعة + قهوة)", "price": 16, "cost": 8},
+    "B": {"name": "بوكس اللمّة الكبير (12)", "price": 69, "cost": 27},
+    "S": {"name": "بوكس اللمّة الصغير (6)", "price": 39, "cost": 15},
+    "L": {"name": "لتر قهوة", "price": 24, "cost": 13},
+    "t": {"name": "تيشيرت", "price": 134, "cost": 57.5},
+    "h": {"name": "بلوفر", "price": 154, "cost": 70},
+    "m": {"name": "مق", "price": 39, "cost": 19}
+  },
+  "models": {
+    "shop": {"name": "المحل", "days": 30,
+      "costs": [["الإيجار",5000],["الرواتب والإدارية والرسوم الحكومية والمياه",11417],["الكهرباء",500]],
+      "assets": [["تضبيط المحل (عقد سنة)",10000,1],["أدوات",2000,2],["ماكينة قهوة",5000,5],["فرن 6 صواني",4500,5],["خلاط",2100,3],["حافظات",2000,3],["مكيفين",3000,5],["ثلاجة",2000,5],["فريزر",1500,5]]},
+    "truck": {"name": "الترك", "days": 30,
+      "costs": [["الرواتب والإدارية والرسوم الحكومية والمياه",11417],["ديزل وصيانة المولد",2200],["رسوم الموقع",1500],["تأمين ووقود المركبة",400]],
+      "assets": [["الترك",20000,5],["مولد مستعمل 25 كيلو فولت أمبير",10500,3],["تجهيز المطبخ",8000,5],["ماكينة قهوة",5000,5],["فرن 6 صواني",4500,5],["خلاط",2100,3],["أدوات",2000,2],["حافظات",2000,3],["مكيف",2000,5],["ثلاجة",2000,5],["فريزر",1500,5]]},
+    "event": {"name": "الفعالية", "days": 5, "workers": 3, "daily_wage": 250,
+      "price_overrides": {"b": 13, "c": 11, "k": 20},
+      "costs": [["رسوم المشاركة",5000],["نقل وهدر ومتفرقات",500]], "assets": []}
+  },
+  "scenarios_shop_truck": [
+    {"name":"الحد الأدنى","q":{"b":35,"c":35,"k":25,"B":4,"S":3,"L":1},"apps":0},
+    {"name":"مقهى مشي","q":{"b":50,"c":90,"k":40,"B":2,"S":2,"L":1},"apps":0},
+    {"name":"بوكسات الجمعات","q":{"b":25,"c":25,"k":15,"B":12,"S":8,"L":4},"apps":0},
+    {"name":"متوازن","q":{"b":45,"c":40,"k":40,"B":7,"S":6,"L":3},"apps":0,"default":true},
+    {"name":"شركات وطلبات مسبقة","q":{"b":20,"c":20,"k":20,"B":15,"S":5,"L":10},"apps":0},
+    {"name":"متوازن + تطبيقات","q":{"b":45,"c":40,"k":40,"B":7,"S":6,"L":3},"apps":40},
+    {"name":"محل قوي / يوم قوي","q":{"b":60,"c":60,"k":60,"B":12,"S":10,"L":5},"apps":0},
+    {"name":"كومبو فقط","q":{"k":150},"apps":0}
+  ],
+  "scenarios_event": [
+    {"name":"كومبو فقط","q":{"k":200}},
+    {"name":"كومبو + قهوة","q":{"k":150,"c":150},"default":true},
+    {"name":"متنوع + بضائع","q":{"k":120,"c":80,"b":40,"t":4,"h":4,"m":4}}
+  ]
+};
+
+/* بيانات السوق: من 02_banana_market_comparison.md */
+const MARKET_PRICES = {b:15, c:10, k:22, B:89, S:49, L:35}; // قسم 6
+const SLICES = [ // قسم 3
+  {n:'نودل واي', h:'غير مؤكدة', d:'بنانا بريد', p:25, u:true},
+  {n:'كوب وكنبة', h:'المحمدية', d:'بنانا بريد لوف، بارد', p:22},
+  {n:'مون شيل', h:'جميل', d:'خبز بُرّ بالموز والزبيب', p:22},
+  {n:'بالز', h:'الزهراء', d:'شريحة يدوية بالشوكولاتة', p:20},
+  {n:'جوى كافيه', h:'السلامة', d:'بنانا بريد بالهيل (بخصم 11.9)', p:17},
+  {n:'بريدي بيكري', h:'غير مؤكدة', d:'بالشوكولاتة الفرنسية', p:17, u:true},
+  {n:'محمصة سرو', h:'النهضة والواحة', d:'مع قهوة اليوم (عرض)', p:15},
+  {n:'أروانا بيكهاوس', h:'غير مؤكدة', d:'موز محمّص ودقيق لوز', p:15, u:true},
+  {n:'درجة 60', h:'أبحر الشمالية', d:'كيكة موز بدون إضافات', p:12}
+];
+const BOXES = [ // قسم 4
+  {n:'سويت بريد', d:'قالب بالحجم الكامل', p:137},
+  {n:'لوفنولا', d:'بالقرفة، توصيل نفس اليوم', p:95.65},
+  {n:'سُمرة قهوة', d:'بالشوكولاتة والبيكان (كان 80)', p:76},
+  {n:'فري أوف بيكري', d:'خالي من مسببات الحساسية', p:65}
+];
+const COFFEE = [ // قسم 5
+  {n:'استثناء كافيه', p:15},{n:'صناع القهوة', p:11},{n:'آدم كافيه', p:10},{n:'نمق كافيه', p:9},{n:'ستاربكس (عرض)', p:7}
+];
+const LITERS = [{n:'آدم كافيه (جالون 1.2 لتر)', p:49},{n:'جليزد / منؤشة / شقفة', p:46, lo:39}];
+const DISTRICTS = [ // الخريطة تقريبية. الترتيب = ترتيب نزول الدبابيس
+  {id:'shati', n:'الشاطئ', x:120, y:360, shops:[{n:"جوانز بيكري", e:"Joan's Bakery", d:'بنانا بريد بنكهة إيرل غراي مع تغطية ماتشا، وزبائنه يقولون إنه أحسن شي عندهم', w:'أقرب منافس لفكرتكم: نكهة مبتكرة مع تغطية'}]},
+  {id:'zahra', n:'الزهراء', x:176, y:384, shops:[{n:'ديو سيليكشنز', e:'Dew Selections', d:'بنانا بريد وبودينق موز وكيكة ماربل، وتقييم يقول إنه أحسن بنانا بريد في جدة', w:'فيه عملاء يدوّرون على «أحسن بنانا بريد» بالاسم'},{n:'بالز', d:'شريحة يدوية بالشوكولاتة، 20 ريال'},{n:'بريد أهيد', d:'البنانا بريد مو بارز عندهم'}]},
+  {id:'salama', n:'السلامة', x:226, y:372, shops:[{n:'جوى كافيه', e:'JOY cafe', d:'بنانا بريد بالهيل، والموظفين يرشحونه', w:'الهيل ممكن يكون نكهة موسمية لكم'},{n:'سورتد', e:'SORT', d:'كيكة موز بالشوكولاتة. كافيه أغلبه سفري'},{n:'كوب وكنبة', d:'بنانا بريد لوف يقدّم بارد (3 فروع)'}]},
+  {id:'nahda', n:'النهضة', x:168, y:318, shops:[{n:'محمصة سرو', d:'عرض بنانا بريد مع قهوة اليوم بـ15 ريال', w:'منافس الكومبو المباشر'}]},
+  {id:'andalus', n:'الأندلس', x:196, y:470, shops:[{n:'بالز', d:'البنانا بريد مو بارز عندهم'},{n:'سويت بريد', d:'قالب بالحجم الكامل بـ137 ريال'}]},
+  {id:'waha', n:'الواحة', x:276, y:340, shops:[{n:'محمصة سرو', d:'فرع ثاني لنفس العرض بـ15 ريال'}]},
+  {id:'mohammadia', n:'المحمدية', x:168, y:246, shops:[{n:'كوب وكنبة', d:'بنانا بريد لوف بارد بـ22 ريال. كافيه كبير، والبنانا صنف عادي'}]},
+  {id:'naeem', n:'النعيم', x:228, y:282, shops:[{n:'إمر بيكري', d:'البنانا بريد مو بارز عندهم'}]},
+  {id:'khalidiya', n:'الخالدية', x:150, y:428, shops:[{n:'نيد بيكري', d:'البنانا بريد مو بارز عندهم'}]},
+  {id:'obhur', n:'أبحر الشمالية', x:128, y:62, shops:[{n:'درجة 60', d:'كيكة موز بدون إضافات بـ12 ريال، أرخص شريحة في السوق'}]}
+];
+const XP = [ // قسم 7
+  ['التخصص','صنف جانبي','المنتج الأساسي والهوية كلها عليه'],
+  ['النكهات','وحدة غالباً. جوانز الوحيد اللي عنده نكهة مبتكرة','4 نكهات: كلاسيك، ماربل، تشيزكيك، بينت باتر'],
+  ['الصوصات','ما فيه','3 صوصات في بوكس اللمّة'],
+  ['التغليف','علبة عادية أو بدون','علبة درج كحلية بنافذة وتجربة سحب'],
+  ['بوكس الجمعات','قالب واحد كهدية','كيك + صوصات'],
+  ['الكومبو','عرض مؤقت عند سرو','كومبو ثابت بالاسم'],
+  ['السعر','__MKT__','__ME__']
+];
+const ORDER = ['b','c','k','B','S','L','t','h','m'];
+const ST_IDS = ['b','c','k','B','S','L'];
+const EV_IDS = ['k','c','b','t','h','m'];
+const MODEL_KEYS = ['shop','truck','event'];
+
+/* ===================================================================
+   الحالة + الحفظ في localStorage
+   =================================================================== */
+const LS_KEY = 'banana-deck-v1';
+const clone = o => JSON.parse(JSON.stringify(o));
+function defaults(){
+  const items = {};
+  for (const [id,v] of Object.entries(RAW.items)) items[id] = {price:v.price, cost:v.cost};
+  const m = clone(RAW.models);
+  const dSt = RAW.scenarios_shop_truck.findIndex(s=>s.default);
+  const dEv = RAW.scenarios_event.findIndex(s=>s.default);
+  return {
+    items, ev: clone(m.event.price_overrides),
+    models:{
+      shop:{days:m.shop.days, costs:m.shop.costs, assets:m.shop.assets},
+      truck:{days:m.truck.days, costs:m.truck.costs, assets:m.truck.assets},
+      event:{days:m.event.days, workers:m.event.workers, wage:m.event.daily_wage, costs:m.event.costs}
+    },
+    model:'shop',
+    scen:{st:dSt, ev:dEv},
+    q:{st:clone(RAW.scenarios_shop_truck[dSt].q), ev:clone(RAW.scenarios_event[dEv].q)},
+    apps:RAW.scenarios_shop_truck[dSt].apps,
+    target:{shop:10000, truck:10000, event:3000},
+    raise:100, drop:0, spMode:'now'
+  };
+}
+function load(){
+  try{ const s = JSON.parse(localStorage.getItem(LS_KEY)); if (s && s.items && s.models && s.q) return Object.assign(defaults(), s); }catch(e){}
+  return null;
+}
+let S = load() || defaults();
+let saveT;
+function save(){ clearTimeout(saveT); saveT = setTimeout(()=>{ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }, 250); }
+
+/* ===================================================================
+   المعادلات (قسم 1 من ملف التكاليف، حرفياً)
+   =================================================================== */
+const VAT = RAW.vat, COMM = RAW.app_commission;
+function priceOf(id, mk, ov){
+  if (ov && ov[id] != null) return +ov[id];
+  if (mk === 'event' && S.ev[id] != null) return +S.ev[id];
+  return +S.items[id].price;
+}
+const exVat = p => p / (1 + VAT);
+const unitProfit = (id, mk, ov) => exVat(priceOf(id, mk, ov)) - (+S.items[id].cost);
+const qFor = mk => mk === 'event' ? S.q.ev : S.q.st;
+
+function calc(mk = S.model, o = {}){
+  const M = S.models[mk], ev = mk === 'event';
+  const q = o.q || qFor(mk), f = o.f ?? 1;
+  const apps = ev ? 0 : (o.apps ?? S.apps);
+  let sales = 0, gross = 0, cogs = 0;
+  for (const id of ORDER){
+    const n = (+q[id] || 0) * f; if (!n) continue;
+    const p = priceOf(id, mk, o.prices);
+    sales += p * n;                                  // المبيعات
+    gross += (exVat(p) - (+S.items[id].cost)) * n;   // ربح الوحدة × الكمية
+    cogs  += (+S.items[id].cost) * n;
+  }
+  const commission = sales * (apps/100) * COMM;      // عمولة التطبيقات
+  gross -= commission;                               // الربح الإجمالي اليومي
+  const ratio = sales ? gross / sales : 0;           // يبقى من كل ريال
+  const costsSum = M.costs.reduce((a,c)=>a + (+c[1]||0), 0);
+  const labor = ev ? (+M.workers||0) * (+M.wage||0) * (+M.days||0) : 0;
+  const assets = ev ? [] : M.assets;
+  const depr = assets.reduce((a,x)=>a + (+x[1]||0) / (Math.max(+x[2]||1, .01) * 12), 0); // الإهلاك الشهري
+  const capital = assets.reduce((a,x)=>a + (+x[1]||0), 0);
+  const fixed = costsSum + labor + depr;             // التكاليف الثابتة
+  const days = Math.max(+M.days || 1, 1);
+  const profit = gross * days - fixed;               // الربح
+  const be = ratio > 0 ? fixed / days / ratio : Infinity; // التعادل اليومي
+  const payback = ev ? null : (profit + depr > 0 ? capital / (profit + depr) : Infinity); // الاسترداد
+  const vat = sales - exVat(sales);
+  return {mk, sales, gross, cogs, commission, ratio, per100: ratio*100, costsSum, labor, depr, capital, fixed, days, profit, be, payback, vat};
+}
+function salesForTarget(target, mk = S.model){ // مبيعات لازمة لربح مستهدف
+  const r = calc(mk); return r.ratio > 0 ? (r.fixed + target) / r.days / r.ratio : Infinity;
+}
+const gapModel = () => S.model === 'event' ? 'shop' : S.model;
+function gapPrices(raise){
+  const o = {};
+  for (const id of Object.keys(MARKET_PRICES)){ const cur = +S.items[id].price; o[id] = cur + (MARKET_PRICES[id] - cur) * raise/100; }
+  return o;
+}
+
+/* ===================================================================
+   أدوات العرض
+   =================================================================== */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = (n, d=0) => !isFinite(n) ? '—' : (+n).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
+const fmtP = n => fmt(n, Number.isInteger(+n) ? 0 : 2); // سعر: 11 أو 4.50
+const fmtS = n => fmt(n, Math.abs(n - Math.round(n)) < .05 ? 0 : 1); // 13 أو 44.5
+const fmtM = n => n == null ? '—' : !isFinite(n) ? '∞' : fmt(n, n < 10 ? 1 : 0);
+let booting = true;
+function tnum(el, v, d){
+  if (!el) return;
+  d = d ?? (+el.dataset.d || 0);
+  el._v = v; el._d = d;
+  el._o = el._o || {v:0};
+  if (!isFinite(v)) { gsap.killTweensOf(el._o); el.textContent = fmt(v, d); el._o.v = 0; return; }
+  if (booting || reduce){ gsap.killTweensOf(el._o); el._o.v = v; el.textContent = fmt(v, d); return; }
+  gsap.to(el._o, {v, duration:.8, ease:'power3.out', overwrite:true, onUpdate(){ el.textContent = fmt(el._o.v, d); }});
+}
+function countIn(root){ // يعد من الصفر عند دخول القسم
+  $$('[data-count]', root).forEach(el=>{
+    if (!isFinite(el._v) || reduce) return;
+    el._o.v = 0;
+    gsap.to(el._o, {v:el._v, duration:1.4, ease:'power3.out', overwrite:true, onUpdate(){ el.textContent = fmt(el._o.v, el._d||0); }});
+  });
+}
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 1800); }
+const svgEl = (tag, attrs={}, parent) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+function setRangeFill(r){ const p = (r.value - r.min) / (r.max - r.min) * 100; r.style.setProperty('--p', p + '%'); }
+function setBars(el, html){ // يحدّث الأشرطة في مكانها عشان يكمل الموشن
+  const tmp = document.createElement('div'); tmp.innerHTML = html;
+  const nw = [...tmp.children];
+  if (el.children.length !== nw.length){ el.replaceChildren(...nw); return; }
+  nw.forEach((n,i) => { const o = el.children[i]; o.className = n.className;
+    ['.nm','.vl'].forEach(q => { const a = $(q,o), b = $(q,n); if (a.innerHTML !== b.innerHTML) a.innerHTML = b.innerHTML; });
+    $('.fl',o).style.width = $('.fl',n).style.width; });
+}
+function setRows(tbody, rowsHtml){ // نفس الفكرة للجداول
+  const tmp = document.createElement('tbody'); tmp.innerHTML = rowsHtml;
+  if (tbody.children.length !== tmp.children.length){ tbody.innerHTML = rowsHtml; return; }
+  [...tmp.children].forEach((r,i) => { if (tbody.children[i].innerHTML !== r.innerHTML) tbody.children[i].innerHTML = r.innerHTML; });
+}
+function barRow({name, sub, val, max, me, dim, unit='ريال', valTx}){
+  const w = Math.max(0, Math.min(100, val / max * 100));
+  return `<div class="bar${me?' me':''}${dim?' dim':''}"><div class="nm">${name}${sub?`<small>${sub}</small>`:''}</div>
+    <div class="tr"><div class="fl" style="width:${w}%"></div></div><div class="vl"><span class="n">${valTx ?? fmtP(val)}</span> <span class="small">${unit}</span></div></div>`;
+}
+
+/* ===================================================================
+   1) الغلاف: نقط تنتشر كأن الموزة تنضج
+   =================================================================== */
+function buildSpots(){
+  const sv = $('#spots'); sv.innerHTML = '';
+  sv.setAttribute('viewBox', '0 0 1000 600'); sv.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i=0; i<70; i++){
+    const x = rnd()*1000, y = rnd()*600;
+    if (x > 260 && x < 740 && y > 170 && y < 430 && rnd() < .8) continue; // نخلي وسط الشعار أنظف
+    const r = 3 + rnd()*14;
+    svgEl('ellipse', {cx:x.toFixed(1), cy:y.toFixed(1), rx:r.toFixed(1), ry:(r*(.55+rnd()*.35)).toFixed(1),
+      transform:`rotate(${(rnd()*180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})`, fill:'#002E40', 'fill-opacity':(.55 + rnd()*.4).toFixed(2), class:'spot'}, sv);
+  }
+}
+
+/* ===================================================================
+   2) الخريطة
+   =================================================================== */
+function buildMap(){
+  const sv = $('#map'); sv.innerHTML = '';
+  const defs = svgEl('defs', {}, sv);
+  const pat = svgEl('pattern', {id:'seaWave', width:40, height:16, patternUnits:'userSpaceOnUse'}, defs);
+  svgEl('path', {d:'M0 8 Q10 2 20 8 T40 8', fill:'none', stroke:'#002E40', 'stroke-opacity':.18, 'stroke-width':1.6}, pat);
+  svgEl('rect', {x:0, y:0, width:400, height:560, rx:22, fill:'#FBE9CA'}, sv);
+  // البحر الأحمر (غرب)
+  svgEl('path', {d:'M0 0 H104 C92 28 72 40 96 62 C112 80 98 100 100 140 C103 210 96 260 100 320 C103 370 108 400 118 440 C128 480 140 520 150 560 H0 Z', fill:'#002E40', 'fill-opacity':.9}, sv);
+  svgEl('path', {d:'M0 0 H104 C92 28 72 40 96 62 C112 80 98 100 100 140 C103 210 96 260 100 320 C103 370 108 400 118 440 C128 480 140 520 150 560 H0 Z', fill:'url(#seaWave)', style:'mix-blend-mode:screen'}, sv);
+  // شرم أبحر
+  svgEl('path', {d:'M96 62 C130 66 160 58 190 70', stroke:'#002E40', 'stroke-opacity':.85, 'stroke-width':9, fill:'none', 'stroke-linecap':'round'}, sv);
+  // طرق رئيسية تقريبية
+  const roads = ['M150 0 C150 150 160 300 190 560','M250 40 C246 200 250 380 262 560','M110 300 C200 296 300 300 400 306','M118 420 C220 416 320 420 400 424'];
+  roads.forEach(d => svgEl('path', {d, stroke:'#002E40', 'stroke-opacity':.12, 'stroke-width':5, fill:'none', 'stroke-linecap':'round'}, sv));
+  svgEl('text', {x:40, y:250, transform:'rotate(-90 40 250)', fill:'#FBE9CA', 'font-size':15, 'font-weight':700, 'text-anchor':'middle', 'font-family':'Baloo Bhaijaan 2', opacity:.85}, sv).textContent = 'البحر الأحمر';
+  // سهم الشمال
+  const nG = svgEl('g', {transform:'translate(360 40)'}, sv);
+  svgEl('circle', {r:18, fill:'#002E40'}, nG);
+  svgEl('path', {d:'M0 -11 L6 5 L0 1 L-6 5Z', fill:'#FCC014'}, nG);
+  svgEl('text', {y:32, 'text-anchor':'middle', 'font-size':12, 'font-weight':800, fill:'#002E40', 'font-family':'Baloo Bhaijaan 2'}, nG).textContent = 'شمال';
+  svgEl('text', {x:388, y:548, 'text-anchor':'end', 'font-size':11, fill:'#002E40', 'fill-opacity':.6, 'font-family':'Baloo Bhaijaan 2'}, sv).textContent = 'خريطة تقريبية لجدة';
+  // الدبابيس
+  DISTRICTS.forEach((d, i) => {
+    const g = svgEl('g', {class:'pin', tabindex:0, role:'button', 'aria-label':`${d.n}: ${d.shops.length} محل`, 'data-i':i, transform:`translate(${d.x} ${d.y})`}, sv);
+    svgEl('ellipse', {class:'shadow', cx:0, cy:2, rx:7, ry:2.5, fill:'#002E40', 'fill-opacity':.25}, g);
+    const hd = svgEl('g', {class:'pinhead'}, g);
+    const inner = svgEl('g', {class:'drop'}, hd);
+    svgEl('path', {d:'M0 0 C-4 -9 -13 -14 -13 -24 A13 13 0 1 1 13 -24 C13 -14 4 -9 0 0Z', fill:'#FCC014', stroke:'#002E40', 'stroke-width':2.4}, inner);
+    svgEl('circle', {cx:0, cy:-24, r:5, fill:'#002E40'}, inner);
+    if (d.shops.length > 1){ svgEl('circle', {cx:10, cy:-36, r:8, fill:'#002E40'}, inner); svgEl('text', {x:10, y:-32, 'text-anchor':'middle', 'font-size':11, style:'fill:#FCC014;stroke:none'}, inner).textContent = d.shops.length; }
+    const tx = svgEl('text', {x: d.x > 300 ? -18 : 18, y:-18, 'text-anchor': d.x > 300 ? 'end' : 'start', class:'lbl'}, g); tx.textContent = d.n;
+    const act = () => showDistrict(i);
+    g.addEventListener('pointerenter', act); g.addEventListener('focus', act); g.addEventListener('click', act);
+  });
+  showDistrict(-1);
+}
+function showDistrict(i){
+  $$('#map .pin').forEach((p,j)=>p.classList.toggle('act', j===i));
+  const el = $('#shopPanel');
+  if (i < 0){ el.innerHTML = `<h3>مرّر على أي دبوس</h3><p class="placeholder">تطلع لك المحلات في الحي، ووش تقدّم، وليش تهمّكم. على الجوال اضغط على الدبوس.</p>`; return; }
+  const d = DISTRICTS[i];
+  el.innerHTML = `<div class="tag y">${d.n}</div>` + d.shops.map(s => `<div class="shop-item"><b>${s.n}</b>${s.e?` <span class="lat small muted">${s.e}</span>`:''}<div class="small">${s.d}</div>${s.w?`<div class="small" style="margin-top:4px"><span class="tag">ليش يهمّكم</span> ${s.w}</div>`:''}</div>`).join('');
+  if (!reduce && !booting) gsap.from(el.children, {y:10, opacity:0, stagger:.05, duration:.35, ease:'power2.out'});
+}
+
+/* ===================================================================
+   4) العلبة (رسم توضيحي، بدون أي شكل موزة)
+   =================================================================== */
+function buildBox(){
+  const sv = $('#boxSvg'); sv.innerHTML = '';
+  const defs = svgEl('defs', {}, sv);
+  const clip = svgEl('clipPath', {id:'winClip'}, defs); svgEl('rect', {x:330, y:178, width:170, height:84, rx:12}, clip);
+  svgEl('ellipse', {cx:300, cy:332, rx:250, ry:14, fill:'#002E40', 'fill-opacity':.12}, sv);
+  // الدرج
+  const tray = svgEl('g', {id:'tray'}, sv);
+  svgEl('rect', {x:280, y:150, width:270, height:170, rx:14, fill:'#FBE9CA', stroke:'#002E40', 'stroke-width':3}, tray);
+  svgEl('rect', {x:292, y:162, width:246, height:146, rx:8, fill:'#F3D9A8'}, tray);
+  for (let r=0; r<2; r++) for (let c=0; c<6; c++){
+    const x = 300 + c*39, y = 172 + r*66;
+    svgEl('rect', {x, y, width:33, height:58, rx:6, fill:'#C98B2E'}, tray);
+    svgEl('rect', {x, y, width:33, height:14, rx:6, fill:'#7A4A17'}, tray);
+    svgEl('circle', {cx:x+10, cy:y+32, r:2.2, fill:'#7A4A17', 'fill-opacity':.6}, tray);
+    svgEl('circle', {cx:x+22, cy:y+44, r:1.8, fill:'#7A4A17', 'fill-opacity':.6}, tray);
+  }
+  // مقبض السحب
+  svgEl('rect', {x:268, y:215, width:16, height:40, rx:8, fill:'#FCC014', stroke:'#002E40', 'stroke-width':3}, tray);
+  // الغلاف الكحلي
+  const sleeve = svgEl('g', {id:'sleeve'}, sv);
+  svgEl('rect', {x:290, y:140, width:270, height:190, rx:18, fill:'#002E40'}, sleeve);
+  svgEl('rect', {x:330, y:178, width:170, height:84, rx:12, fill:'#FBE9CA', 'fill-opacity':.25, stroke:'#FCC014', 'stroke-width':3}, sleeve);
+  svgEl('text', {x:425, y:302, 'text-anchor':'middle', 'font-family':'Nunito', 'font-weight':900, 'font-size':26, fill:'#FCC014', 'letter-spacing':2}, sleeve).textContent = 'BANANA';
+  svgEl('text', {x:425, y:166, 'text-anchor':'middle', 'font-family':'Baloo Bhaijaan 2', 'font-weight':700, 'font-size':14, fill:'#FBE9CA'}, sleeve).textContent = 'بوكس اللمّة';
+  // الصوصات الثلاث
+  const colors = [['#5B3A1E','#3E2612'],['#E3A23B','#B87A1E'],['#FFF4E0','#E2CFAE']];
+  colors.forEach((c, i) => {
+    const g = svgEl('g', {class:'sauce', transform:`translate(${70 + i*78} 72)`}, sv);
+    svgEl('path', {d:'M-28 0 L-22 46 Q0 54 22 46 L28 0Z', fill:'#FFFFFF', stroke:'#002E40', 'stroke-width':3}, g);
+    svgEl('ellipse', {cx:0, cy:0, rx:28, ry:9, fill:c[0], stroke:'#002E40', 'stroke-width':3}, g);
+    svgEl('ellipse', {cx:-6, cy:-2, rx:9, ry:3, fill:'#FFFFFF', 'fill-opacity':.35}, g);
+    svgEl('rect', {x:-22, y:22, width:44, height:10, rx:5, fill:'#FCC014'}, g);
+  });
+  svgEl('text', {x:148, y:40,'text-anchor':'middle', 'font-family':'Baloo Bhaijaan 2', 'font-weight':800, 'font-size':18, fill:'#002E40', id:'sauceLbl'}, sv).textContent = '3 صوصات';
+}
+
+/* ===================================================================
+   5) الكوب
+   =================================================================== */
+const CUP = {top:70, bot:340, max:16};
+const cupY = p => CUP.bot - (p / CUP.max) * (CUP.bot - CUP.top);
+function buildCup(){
+  const sv = $('#cupSvg'); sv.innerHTML = '';
+  const defs = svgEl('defs', {}, sv);
+  const cp = svgEl('clipPath', {id:'cupClip'}, defs);
+  const cupD = 'M120 70 H300 L280 330 Q278 346 262 346 H158 Q142 346 140 330 Z';
+  svgEl('path', {d:cupD}, cp);
+  svgEl('path', {d:cupD, fill:'#FFF6E6'}, sv);
+  const fill = svgEl('g', {'clip-path':'url(#cupClip)'}, sv);
+  svgEl('rect', {id:'cupFill', x:100, y:346, width:220, height:300, fill:'#002E40'}, fill);
+  svgEl('path', {id:'cupFoam', d:'M100 0 Q130 -8 160 0 T220 0 T280 0 T340 0 V8 H100Z', fill:'#5B3A1E', transform:'translate(0 346)'}, fill);
+  svgEl('path', {d:cupD, fill:'none', stroke:'#002E40', 'stroke-width':5, 'stroke-linejoin':'round'}, sv);
+  svgEl('path', {d:'M298 120 C350 120 350 220 290 230', fill:'none', stroke:'#002E40', 'stroke-width':10, 'stroke-linecap':'round'}, sv);
+  svgEl('rect', {x:110, y:58, width:200, height:16, rx:8, fill:'#002E40'}, sv);
+  const tk = svgEl('g', {id:'cupTicks'}, sv);
+  const lbl = svgEl('g', {id:'cupMe'}, sv);
+  svgEl('rect', {x:-4, y:-17, width:110, height:30, rx:15, fill:'#FCC014', stroke:'#002E40', 'stroke-width':2.5}, lbl);
+  svgEl('text', {x:51, y:4, 'text-anchor':'middle', 'font-size':15, 'font-weight':800, fill:'#002E40', id:'cupMeTx'}, lbl);
+}
+function renderCup(animate){
+  const me = +S.items.c.price;
+  const tk = $('#cupTicks');
+  if (!tk.children.length) COFFEE.forEach((c, i) => {
+    let y = cupY(c.p);
+    const g = svgEl('g', {class:'tick', transform:`translate(0 ${y})`}, tk);
+    svgEl('line', {x1:104, x2:316, y1:0, y2:0, stroke:'#002E40', 'stroke-width':2, 'stroke-dasharray':'6 6', 'stroke-opacity':.55}, g);
+    svgEl('text', {x:96, y:5, 'text-anchor':'end', 'font-size':14, fill:'#002E40'}, g).textContent = `${c.n} ${fmtP(c.p)}`;
+  });
+  const y = cupY(Math.min(me, CUP.max));
+  $('#cupMeTx').textContent = `بنانا ${fmtP(me)} ريال`;
+  placeCup();
+}
+const CUPP = {v:0}; // نسبة تعبئة الكوب (0 فاضي، 1 لين سعر بنانا)
+function placeCup(){
+  const target = cupY(Math.min(+S.items.c.price, CUP.max));
+  const y = CUP.bot + 6 - CUPP.v * (CUP.bot + 6 - target);
+  $('#cupFill').setAttribute('y', y);
+  $('#cupFoam').setAttribute('transform', `translate(0 ${y})`);
+  $('#cupMe').setAttribute('transform', `translate(316 ${y})`);
+}
+
+/* ===================================================================
+   البناء الثابت للأقسام القابلة للتعديل
+   =================================================================== */
+const SEG_COLORS = ['#FCC014','#FBE9CA','#FDB303','#7FB2C4','#E9C98F','#B8D6DE','#F6DDA6'];
+function buildModelTabs(){
+  $('#modelTabs').innerHTML = MODEL_KEYS.map(k => `<button class="pill${S.model===k?' on':''}" role="tab" aria-selected="${S.model===k}" data-m="${k}">${RAW.models[k].name}</button>`).join('');
+}
+function buildCosts(){
+  const M = S.models[S.model], ev = S.model === 'event';
+  let h = M.costs.map((c,i) => `<div class="cost-row"><span class="sw" style="background:${SEG_COLORS[i%SEG_COLORS.length]}"></span><span>${c[0]}</span><input class="inp" type="number" min="0" step="100" data-cost="${i}" value="${c[1]}" aria-label="${c[0]}"></div>`).join('');
+  if (ev){
+    h += `<div class="cost-row"><span class="sw" style="background:${SEG_COLORS[M.costs.length%SEG_COLORS.length]}"></span><span>العمال: <input class="inp" style="width:3.6em" type="number" min="0" step="1" data-ev="workers" value="${M.workers}" aria-label="عدد العمال"> × اليومية <input class="inp" style="width:4.6em" type="number" min="0" step="10" data-ev="wage" value="${M.wage}" aria-label="اليومية"></span><b class="n" id="laborV"></b></div>`;
+  } else {
+    h += `<div class="cost-row"><span class="sw" style="background:${SEG_COLORS[M.costs.length%SEG_COLORS.length]}"></span><span>إهلاك الأصول <span class="small muted">(من قسم الأصول)</span></span><b class="n" id="deprV"></b></div>`;
+  }
+  h += `<div class="cost-row" style="background:transparent"><span></span><span>أيام العمل ${ev?'في الفعالية':'في الشهر'}</span><input class="inp" type="number" min="1" max="31" step="1" data-days value="${M.days}" aria-label="أيام العمل"></div>`;
+  $('#costRows').innerHTML = h;
+  rebuildSteps('costs');
+}
+const ICONS = {
+  shop:'<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/>',
+  tools:'<path d="M7 3v8a2 2 0 0 0 4 0V3"/><path d="M9 11v10"/><path d="M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>',
+  coffee:'<path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 2v3M12 2v3"/>',
+  oven:'<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6" y="9" width="12" height="9" rx="1"/><path d="M7 6h.01M11 6h.01M15 6h2"/>',
+  blender:'<path d="M7 3h10l-2 11H9z"/><path d="M8 14h8l1 7H7z"/><path d="M11 18h2"/>',
+  box:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M2 4h20v3H2z"/><path d="M10 11h4"/>',
+  ac:'<rect x="2" y="5" width="20" height="9" rx="2"/><path d="M6 11h12"/><path d="M7 17l-1 3M12 17v3M17 17l1 3"/>',
+  fridge:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M9 5v2M9 13v3"/>',
+  freezer:'<path d="M12 2v20M4 6l16 12M20 6L4 18"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/>',
+  truck:'<path d="M1 6h13v10H1z"/><path d="M14 9h4l4 4v3h-8z"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  pot:'<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 10h20M9 6c0-2 1-2 1-4M14 6c0-2 1-2 1-4"/>'
+};
+function iconFor(n){
+  const t = [['تضبيط','shop'],['أدوات','tools'],['قهوة','coffee'],['فرن','oven'],['خلاط','blender'],['حافظ','box'],['مكيف','ac'],['ثلاجة','fridge'],['فريزر','freezer'],['الترك','truck'],['مولد','bolt'],['مطبخ','pot']];
+  const k = (t.find(([w]) => n.includes(w)) || [0,'box'])[1];
+  return `<svg viewBox="0 0 24 24">${ICONS[k]}</svg>`;
+}
+function buildAssets(){
+  const ev = S.model === 'event';
+  const g = $('#assetGrid');
+  if (ev){ g.innerHTML = `<div class="card" style="grid-column:1/-1"><h3>الفعالية ما لها أصول خاصة</h3><p class="muted">تستخدم أصول المحل أو الترك، فما فيه إهلاك ولا استرداد. بدّل النموذج من قسم التكاليف تشوف أصول المحل أو الترك.</p></div>`; return; }
+  g.innerHTML = S.models[S.model].assets.map((a,i) => `<div class="asset"><div class="ic">${iconFor(a[0])}</div><div class="nm">${a[0]}</div>
+    <div class="f"><span>السعر</span><input class="inp" type="number" min="0" step="100" data-asset="${i}" data-f="1" value="${a[1]}" aria-label="سعر ${a[0]}"></div>
+    <div class="f"><span>العمر (سنين)</span><input class="inp" style="width:3.8em" type="number" min="0.5" step="0.5" data-asset="${i}" data-f="2" value="${a[2]}" aria-label="عمر ${a[0]}"></div>
+    <div class="f muted"><span>شهرياً</span><b class="n" data-am="${i}"></b></div></div>`).join('');
+}
+function buildProducts(){
+  const rows = ORDER.map(id => {
+    const it = RAW.items[id];
+    const evIn = S.ev[id] != null ? `<input class="inp" type="number" min="0" step="0.5" data-ev-price="${id}" value="${S.ev[id]}" aria-label="سعر الفعالية ${it.name}">` : '<span class="muted">—</span>';
+    return `<tr data-id="${id}"><td><b>${it.name}</b></td>
+      <td class="num"><input class="inp" type="number" min="0" step="0.5" data-price="${id}" value="${S.items[id].price}" aria-label="سعر ${it.name}"></td>
+      <td class="num"><input class="inp" type="number" min="0" step="0.25" data-costi="${id}" value="${S.items[id].cost}" aria-label="تكلفة ${it.name}"></td>
+      <td class="num n" data-ex></td><td class="num p n" data-up></td><td style="min-width:120px"><div class="pb" data-pb></div></td><td class="num">${evIn}</td><td class="num n" data-evup></td></tr>`;
+  }).join('');
+  $('#prodTbl').innerHTML = `<thead><tr><th>المنتج</th><th class="num">السعر شامل الضريبة</th><th class="num">التكلفة</th><th class="num">بدون ضريبة</th><th class="num">ربح الوحدة</th><th></th><th class="num">سعر الفعالية</th><th class="num">ربحها بالفعالية</th></tr></thead><tbody>${rows}</tbody>`;
+}
+function scenList(){ return S.model === 'event' ? RAW.scenarios_event : RAW.scenarios_shop_truck; }
+function scenKey(){ return S.model === 'event' ? 'ev' : 'st'; }
+function buildScenarios(){
+  const list = scenList(), cur = S.scen[scenKey()];
+  $('#scenBtns').innerHTML = list.map((s,i) => `<button class="pill${i===cur?' on':''}" data-s="${i}">${s.name}</button>`).join('') + (cur < 0 ? `<button class="pill on" disabled>مخصص</button>` : '');
+  const ids = S.model === 'event' ? EV_IDS : ST_IDS, q = qFor(S.model);
+  $('#qtyGrid').innerHTML = ids.map(id => `<label class="qty"><span>${RAW.items[id].name}</span><input class="inp" style="width:4.2em" type="number" min="0" step="1" data-q="${id}" value="${q[id]||0}"></label>`).join('');
+  $('#appsBox').hidden = S.model === 'event';
+  const r = $('#appsRange'); r.value = S.apps; setRangeFill(r);
+  rebuildSteps('scenarios');
+}
+function buildXP(){
+  $('#xpTbl').innerHTML = `<thead><tr><th>العنصر</th><th>السوق في جدة</th><th class="me">بنانا</th></tr></thead><tbody>` +
+    XP.map(r => `<tr><td>${r[0]}</td><td class="muted" data-x="${r[1]}">${r[1]}</td><td class="me"><span style="display:flex;align-items:center"><svg class="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span data-x="${r[2]}">${r[2]}</span></span></td></tr>`).join('') + '</tbody>';
+}
+function buildMenu(){
+  $('#menu').innerHTML = $$('.sec').map((s,i) => `<a href="#${s.id}" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span>${s.dataset.title}</a>`).join('');
+}
+
+/* ===================================================================
+   التحديث: كل الأقسام تتحدث من الحالة
+   =================================================================== */
+function render(){
+  const mk = S.model, ev = mk === 'event', R = calc(mk);
+  const MN = RAW.models[mk].name;
+  const per = ev ? 'للفعالية' : 'شهرياً';
+
+  /* 3 الشريحة */
+  const bp = +S.items.b.price;
+  const conf = SLICES.filter(s=>!s.u).map(s=>s.p);
+  const mn = Math.min(...conf), avg = conf.reduce((a,b)=>a+b,0)/conf.length;
+  const maxP = Math.max(...SLICES.map(s=>s.p), bp);
+  const rows = [...SLICES].sort((a,b)=>b.p-a.p);
+  setBars($('#sliceBars'), rows.map(s => barRow({name:s.n, sub:`${s.h} · ${s.d}`, val:s.p, max:maxP, dim:s.u})).join('') +
+    barRow({name:'بنانا', sub:'متخصص · 4 نكهات: كلاسيك، ماربل، تشيزكيك، بينت باتر', val:bp, max:maxP, me:true}));
+  const diffMin = mn - bp, diffAvg = avg - bp;
+  $('#sliceGap').innerHTML = diffMin > 0
+    ? `<div class="mid n">${fmt(-diffAvg,1)}</div><div>ريال أقل من متوسط السوق (${fmt(avg,1)}). وأقل من أرخص منافس مؤكد بـ<span class="n">${fmtP(diffMin)}</span> ريال. هذي <b>الفجوة</b>.</div>`
+    : `<div class="mid n">${fmtP(bp)}</div><div>ريال للقطعة. صرتوا داخل نطاق السوق (${fmt(mn)} إلى ${fmt(Math.max(...conf))}).</div>`;
+
+  /* 4 البوكسات */
+  const boxMax = 140;
+  setBars($('#boxBars'), BOXES.map(b => barRow({name:b.n, sub:b.d, val:b.p, max:boxMax})).join('') +
+    barRow({name:'بوكس اللمّة الكبير', sub:'12 قطعة مع 3 صوصات في علبة مطبوعة', val:+S.items.B.price, max:boxMax, me:true}) +
+    barRow({name:'بوكس اللمّة الصغير', sub:'6 قطع', val:+S.items.S.price, max:boxMax, me:true}));
+
+  /* 5 القهوة */
+  renderCup(false);
+  $('#cbMe').textContent = fmtP(+S.items.k.price);
+  setBars($('#literBars'), LITERS.map(l => barRow({name:l.n, val:l.p, max:50, valTx: l.lo ? `${l.lo}–${l.p}` : null})).join('') + barRow({name:'لتر بنانا', val:+S.items.L.price, max:50, me:true}));
+
+  /* 6 التجربة: سطر السعر */
+  $$('#xpTbl td[data-x="__MKT__"]').forEach(td => td.innerHTML = `<span class="n">12–22</span> للشريحة`);
+  $$('#xpTbl [data-x="__ME__"]').forEach(td => td.innerHTML = `<span class="n">${fmtP(bp)}</span> ${bp < 12 ? '(أقل من السوق)' : bp <= 22 ? '(داخل نطاق السوق)' : '(أعلى من السوق)'}`);
+
+  /* 7 التكاليف */
+  $('#costModelName').textContent = MN;
+  $('#costPer').textContent = ev ? 'في الفعالية' : 'كل شهر';
+  $$('#modelTabs .pill').forEach(b => { b.classList.toggle('on', b.dataset.m === mk); b.setAttribute('aria-selected', b.dataset.m === mk); });
+  tnum($('#fixedTotal'), R.fixed);
+  $('#fixedSub').innerHTML = ev ? `على <span class="n">${R.days}</span> أيام، بدون إهلاك` : `شامل إهلاك الأصول <span class="n">${fmt(R.depr)}</span> ريال، على <span class="n">${R.days}</span> يوم عمل`;
+  if ($('#deprV')) $('#deprV').textContent = fmt(R.depr);
+  if ($('#laborV')) $('#laborV').textContent = fmt(R.labor);
+  const M = S.models[mk];
+  const segs = M.costs.map((c,i) => ({n:c[0], v:+c[1]||0, c:SEG_COLORS[i%SEG_COLORS.length]}));
+  segs.push(ev ? {n:`العمال (${M.workers} × ${M.wage} × ${M.days})`, v:R.labor, c:SEG_COLORS[M.costs.length%SEG_COLORS.length]} : {n:'إهلاك الأصول', v:R.depr, c:SEG_COLORS[M.costs.length%SEG_COLORS.length]});
+  const stack = $('#costStack');
+  if (stack.children.length !== segs.length) stack.innerHTML = segs.map(()=>'<div class="seg"></div>').join('');
+  [...stack.children].forEach((el,i) => { el.style.flexGrow = Math.max(segs[i].v, 0); el.style.background = segs[i].c; el.textContent = segs[i].v / R.fixed > .12 ? Math.round(segs[i].v / R.fixed * 100) + '%' : ''; el.title = `${segs[i].n}: ${fmt(segs[i].v)} ريال`; });
+  $('#costLegend').innerHTML = segs.map(s => `<span><i style="background:${s.c}"></i>${s.n} <b class="n">${fmt(s.v)}</b></span>`).join('');
+
+  /* 8 الأصول */
+  const gm = ev ? null : mk;
+  const RA = calc(gm || 'shop');
+  tnum($('#capTotal'), ev ? 0 : RA.capital);
+  tnum($('#deprTotal'), ev ? 0 : RA.depr);
+  $$('[data-am]').forEach(el => { const a = S.models[mk].assets?.[+el.dataset.am]; if (a) el.textContent = fmt((+a[1]||0)/(Math.max(+a[2]||1,.01)*12)); });
+  const pb = ev ? null : RA.payback;
+  $('#pbHead').textContent = fmtM(pb); $('#pbHead')._pb = pb;
+  $('#pbCounter').textContent = fmtM(pb); $('#pbCounter')._pb = pb;
+  $('#assetsLead').innerHTML = ev ? 'الفعالية تستخدم أصول المحل أو الترك.' :
+    `رأس مال ${MN} <span class="n">${fmt(RA.capital)}</span> ريال. بالسيناريو الحالي يرجع خلال <span class="n">${fmtM(pb)}</span> شهر.` + (mk==='truck' ? ' رأس مال الترك تقريباً ضعف المحل.' : '');
+  renderMonths(pb);
+
+  /* 9 المنتجات */
+  const ups = {};
+  ORDER.forEach(id => ups[id] = unitProfit(id, 'shop'));
+  const maxUp = Math.max(...Object.values(ups), 1);
+  const best = ORDER.slice(0,6).reduce((a,b)=>ups[a]>ups[b]?a:b), worst = ORDER.slice(0,6).reduce((a,b)=>ups[a]<ups[b]?a:b);
+  $$('#prodTbl tbody tr').forEach(tr => {
+    const id = tr.dataset.id;
+    $('[data-ex]', tr).textContent = fmt(exVat(+S.items[id].price), 2);
+    $('[data-up]', tr).textContent = fmt(ups[id], 2);
+    $('[data-pb]', tr).style.width = Math.max(0, ups[id]/maxUp*100) + '%';
+    $('[data-evup]', tr).textContent = S.ev[id] != null ? fmt(unitProfit(id,'event'), 2) : '';
+    tr.classList.toggle('star', id === best);
+    $('td', tr).innerHTML = `<b>${RAW.items[id].name}</b>${id===best?' <span class="tag y">الأقوى</span>':''}${id===worst?' <span class="tag">الأضعف</span>':''}`;
+  });
+  const al = [];
+  if (ups.k < ups.b) al.push(`ربح الكومبو (${fmt(ups.k,2)}) أقل من ربح القطعة لحالها (${fmt(ups.b,2)}). ارفعوا سعر الكومبو أو خففوا تكلفته.`);
+  const ek = unitProfit('k','event'), eb = unitProfit('b','event');
+  if (ek < eb) al.push(`في الفعالية: ربح الكومبو (${fmt(ek,2)}) أقل من القطعة (${fmt(eb,2)}).`);
+  $('#comboAlert').hidden = !al.length; $('#comboAlertTx').textContent = al.join(' ');
+
+  /* 10 السيناريوهات */
+  $('#scenLead').innerHTML = `النموذج: <b>${MN}</b>. اختر سيناريو أو عدّل الكميات اليومية بنفسك.` + (ev ? ' بأسعار الفعالية، على 5 أيام.' : '');
+  $('#profitLbl').textContent = ev ? 'ربح الفعالية' : `الربح الشهري (${MN})`;
+  const pBig = $('#profitBig'); tnum(pBig, R.profit); pBig.classList.toggle('neg', R.profit < 0);
+  tnum($('#kSales'), R.sales); tnum($('#kPer'), R.per100, 1); tnum($('#kBe'), R.be);
+  $('#kPbL').textContent = ev ? 'أيام الفعالية' : 'الاسترداد';
+  $('#kPb').textContent = ev ? R.days : fmtM(R.payback); $('#kPbU').textContent = ev ? 'أيام' : 'شهر';
+  $('#appsVal').textContent = S.apps + '%';
+  const list = scenList();
+  const cmp = list.map(s => ({n:s.name, p:calc(mk, {q:s.q, apps: ev?0:(s.apps||0)}).profit}));
+  const curIdx = S.scen[scenKey()];
+  if (curIdx < 0) cmp.push({n:'مخصص', p:R.profit, me:true});
+  const cmax = Math.max(...cmp.map(c=>Math.abs(c.p)), 1);
+  $('#scenCmpTitle').textContent = `${ev?'ربح الفعالية':'الربح الشهري'} لكل سيناريو`;
+  setBars($('#scenCmp'), cmp.map((c,i) => barRow({name:c.n, val:Math.max(c.p,0), max:cmax, me: c.me || i===curIdx, valTx:fmt(c.p)})).join(''));
+
+  /* 11 وين تروح 100 */
+  const atBe = S.spMode === 'be';
+  const salesD = atBe ? R.be : R.sales;
+  const f = R.sales ? 100 / R.sales : 0;
+  const pVat = R.vat * f, pCogs = R.cogs * f, pComm = R.commission * f;
+  const pFixed = isFinite(salesD) && salesD > 0 ? R.fixed / (salesD * R.days) * 100 : 0;
+  const pProfit = 100 - pVat - pCogs - pComm - pFixed;
+  const parts = [
+    {n:'ضريبة القيمة المضافة', v:pVat, c:'#7FB2C4', t:'#002E40'},
+    {n:'تكلفة البضاعة', v:pCogs, c:'#002E40', t:'#FBE9CA'},
+    {n:'عمولة التطبيقات', v:pComm, c:'#FDB303', t:'#002E40'},
+    {n:'التكاليف الثابتة', v:pFixed, c:'#13506A', t:'#FBE9CA'},
+    {n:pProfit >= 0 ? 'ربح صافي' : 'خسارة', v:Math.max(pProfit,0), c:'#FCC014', t:'#002E40'}
+  ];
+  const sb = $('#splitBar');
+  if (!sb.children.length) sb.innerHTML = parts.map(()=>'<div class="seg"><span class="v n"></span><span class="l"></span></div>').join('');
+  [...sb.children].forEach((el,i) => { const p = parts[i]; el.style.flexGrow = Math.max(p.v, 0.0001); el.style.background = p.c; el.style.color = p.t; el.style.display = p.v < .05 ? 'none' : 'flex'; $('.v', el).textContent = fmtS(p.v); $('.l', el).textContent = p.n; });
+  $('#splitLegend').innerHTML = parts.filter(p=>p.v>=.05 || p.n==='عمولة التطبيقات').map(p => `<span><i style="background:${p.c}"></i>${p.n} <b class="n">${fmtS(p.v)}</b></span>`).join('');
+  const coins = $('#coins');
+  if (!coins.children.length) coins.innerHTML = '<i></i>'.repeat(100);
+  let acc = 0; const edges = parts.map(p => (acc += p.v));
+  [...coins.children].forEach((c,i) => { const k = edges.findIndex(e => i + .5 < e); c.style.background = (parts[k] || parts[4]).c; c.style.boxShadow = 'inset 0 0 0 1.5px rgba(0,46,64,.25)'; });
+  tnum($('#spProfit'), pProfit, 1);
+  $('#spLead').innerHTML = (atBe ? `عند التعادل (<span class="n">${fmt(R.be)}</span> ريال يومياً) التكاليف الثابتة تاكل كل اللي يبقى، والربح صفر.` :
+    `${MN}، بمبيعات <span class="n">${fmt(R.sales * R.days)}</span> ريال ${ev?'للفعالية':'شهرياً'} (<span class="n">${fmt(R.sales)}</span> × <span class="n">${R.days}</span>).`) + (pProfit < 0 ? ' <b>البيع الحالي ما يغطي التكاليف.</b>' : '');
+  $$('#spMode .pill').forEach(b => b.classList.toggle('on', b.dataset.m === S.spMode));
+
+  /* 12 الهدف */
+  const tr = $('#tgRange'); const tMax = ev ? 15000 : 40000;
+  tr.max = tMax; tr.min = 0; tr.step = ev ? 250 : 500;
+  const tgt = Math.min(S.target[mk], tMax); tr.value = tgt; setRangeFill(tr);
+  $('#tgVal').textContent = fmt(tgt);
+  $('#tgLbl').textContent = ev ? 'ربح الفعالية المستهدف' : 'الربح الشهري المستهدف';
+  const need = salesForTarget(tgt, mk);
+  tnum($('#tgSales'), need);
+  const fac = R.sales ? need / R.sales : 0, q = qFor(mk);
+  tnum($('#nPcs'), ((+q.b||0) + (+q.k||0)) * fac);
+  tnum($('#nCups'), ((+q.c||0) + (+q.k||0)) * fac);
+  tnum($('#nBox'), ((+q.B||0) + (+q.S||0) + (+q.L||0) + (+q.t||0) + (+q.h||0) + (+q.m||0)) * fac);
+  $('#tgLead').innerHTML = `${MN}، بمزيج السيناريو الحالي. التعادل <span class="n">${fmt(R.be)}</span> ريال يومياً، وكل ريال زيادة يبقى منه <span class="n">${fmt(R.ratio*100,1)}</span> هللة.`;
+  $('#tgCmp').innerHTML = isFinite(need) && R.sales ? `البيع الحالي <span class="n">${fmt(R.sales)}</span> ريال، يعني تحتاجون <b class="n">${fmt((fac-1)*100)}%</b> ${fac>=1?'زيادة':'(أقل من الحالي)'}.` : '';
+
+  /* 13 الفجوة */
+  const gmk = gapModel(), GN = RAW.models[gmk].name;
+  const gp = gapPrices(S.raise), qf = 1 - S.drop/100;
+  const Gnow = calc(gmk), Gnew = calc(gmk, {prices:gp, f:qf});
+  $('#gRaise').value = S.raise; setRangeFill($('#gRaise')); $('#gRaiseV').textContent = S.raise + '%';
+  $('#gDrop').value = S.drop; setRangeFill($('#gDrop')); $('#gDropV').textContent = S.drop + '%';
+  $('#gLbl').textContent = `الربح الشهري الجديد (${GN})`;
+  tnum($('#gProfit'), Gnew.profit); tnum($('#gNow'), Gnow.profit); tnum($('#gBe'), Gnew.be);
+  const dl = Gnew.profit - Gnow.profit;
+  $('#gDelta').innerHTML = `<span class="n">${dl>=0?'+':''}${fmt(dl)}</span> ريال ${Gnow.profit > 0 ? `(<span class="n">×${fmt(Gnew.profit/Gnow.profit,1)}</span>)` : ''}`;
+  if (!$('#gapTbl tbody')) $('#gapTbl').innerHTML = `<thead><tr><th>المنتج</th><th class="num">الحالي</th><th class="num">السوق</th><th class="num">الجديد</th><th class="num">ربح الوحدة</th><th class="num">الجديد</th></tr></thead><tbody></tbody>`;
+  setRows($('#gapTbl tbody'), Object.keys(MARKET_PRICES).map(id => `<tr><td>${RAW.items[id].name}</td><td class="num n">${fmtP(+S.items[id].price)}</td><td class="num n">${fmtP(MARKET_PRICES[id])}</td><td class="num n up">${fmt(gp[id], gp[id]%1?1:0)}</td><td class="num n">${fmt(unitProfit(id,gmk),2)}</td><td class="num n up">${fmt(unitProfit(id,gmk,gp),2)}</td></tr>`).join(''));
+  $$('#gRef .pill').forEach(b => b.classList.toggle('on', +b.dataset.r === S.raise && +b.dataset.d === S.drop));
+
+  /* 14 القرارات */
+  const Gm20 = calc(gmk, {prices:gapPrices(100), f:.8});
+  const Gm = calc(gmk, {prices:gapPrices(100)});
+  const Apps40 = calc(gmk, {apps:40});
+  const capShop = calc('shop').capital, capTruck = calc('truck').capital;
+  const decs = [
+    {h:'ارفعوا الأسعار لمستوى السوق', p:`بأسعار السوق يصير الربح ~<b class="n">${fmt(Gm.profit)}</b> ريال، وحتى لو قلّ الزبائن 20٪ يبقى ~<b class="n">${fmt(Gm20.profit)}</b> مقابل <b class="n">${fmt(Gnow.profit)}</b> اليوم.`},
+    {h:'البوكس الكبير هو النجم', p:`كل بوكس يجيب <b class="n">${fmt(ups.B,2)}</b> ريال ربح، والقهوة المفردة <b class="n">${fmt(ups.c,2)}</b> بس. ادفعوا البوكسات للجمعات والشركات.`},
+    {h:'التطبيقات للتسويق، مو للبيع', p:`نفس المزيج لما 40٪ منه يروح عبر التطبيقات، ينزل الربح من <b class="n">${fmt(Gnow.profit)}</b> إلى <b class="n">${fmt(Apps40.profit)}</b> ريال.`},
+    {h:'زيارة ميدانية قبل الافتتاح', p:`زوروا جوانز وديو سيليكشنز وجوى وسرو، وسجلوا حجم الشريحة وسعرها داخل الفرع. وابدأوا بالمحل (رأس مال <b class="n">${fmt(capShop)}</b>) قبل الترك (<b class="n">${fmt(capTruck)}</b>).`}
+  ];
+  const dBox = $('#decisions');
+  if (!dBox.children.length) dBox.innerHTML = decs.map((d,i) => `<div class="card dec"><div class="no">0${i+1}</div><h3>${d.h}</h3><p class="small"></p></div>`).join('');
+  decs.forEach((d,i) => { const p = $('p', dBox.children[i]); if (p.innerHTML !== d.p) p.innerHTML = d.p; });
+}
+function renderMonths(pb){
+  const box = $('#months'); const n = 24;
+  if (box.children.length !== n) box.innerHTML = '<i></i>'.repeat(n);
+  [...box.children].forEach((m,i) => {
+    m.classList.remove('on','part'); m.style.removeProperty('--p');
+    if (pb == null || !isFinite(pb)) return;
+    if (i + 1 <= pb) m.classList.add('on');
+    else if (i < pb){ m.classList.add('part'); m.style.setProperty('--p', ((pb - i)*100).toFixed(0) + '%'); }
+  });
+}
+let rq;
+function update(){ cancelAnimationFrame(rq); rq = requestAnimationFrame(()=>{ render(); save(); }); }
+
+/* ===================================================================
+   الأحداث
+   =================================================================== */
+const num = v => { const x = parseFloat(v); return isFinite(x) && x >= 0 ? x : 0; };
+document.addEventListener('input', e => {
+  const t = e.target, d = t.dataset;
+  const M = S.models[S.model];
+  if (d.cost != null) M.costs[+d.cost][1] = num(t.value);
+  else if (d.ev) M[d.ev] = num(t.value);
+  else if (d.days != null) M.days = Math.max(1, Math.round(num(t.value)) || 1);
+  else if (d.asset != null) M.assets[+d.asset][+d.f] = num(t.value);
+  else if (d.price) S.items[d.price].price = num(t.value);
+  else if (d.costi) S.items[d.costi].cost = num(t.value);
+  else if (d.evPrice) S.ev[d.evPrice] = num(t.value);
+  else if (d.q){ qFor(S.model)[d.q] = Math.round(num(t.value)); if (S.scen[scenKey()] >= 0){ S.scen[scenKey()] = -1; const keep = document.activeElement; buildScenarios(); const el = $(`[data-q="${d.q}"]`); el && el.focus(); } }
+  else if (t.id === 'appsRange'){ S.apps = +t.value; setRangeFill(t); if (S.scen.st >= 0 && (RAW.scenarios_shop_truck[S.scen.st].apps||0) !== S.apps){ S.scen.st = -1; buildScenarios(); $('#appsRange').focus(); } }
+  else if (t.id === 'tgRange'){ S.target[S.model] = +t.value; }
+  else if (t.id === 'gRaise'){ S.raise = +t.value; }
+  else if (t.id === 'gDrop'){ S.drop = +t.value; }
+  else return;
+  update();
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.m && b.closest('#modelTabs')){ setModel(b.dataset.m); }
+  else if (b.dataset.s != null && b.closest('#scenBtns')){
+    const i = +b.dataset.s, s = scenList()[i];
+    S.scen[scenKey()] = i;
+    if (S.model === 'event') S.q.ev = clone(s.q); else { S.q.st = clone(s.q); S.apps = s.apps || 0; }
+    buildScenarios(); update();
+  }
+  else if (b.dataset.m && b.closest('#spMode')){ S.spMode = b.dataset.m; update(); }
+  else if (b.dataset.r != null && b.closest('#gRef')){ S.raise = +b.dataset.r; S.drop = +b.dataset.d; update(); }
+});
+function setModel(m){
+  if (S.model === m) return;
+  S.model = m; buildCosts(); buildAssets(); rebuildSteps('assets'); buildScenarios(); update();
+  if (!reduce) gsap.from('#costStack .seg', {scaleX:0, transformOrigin:'right', stagger:.08, duration:.6, ease:'power3.out'});
+  toast(`النموذج: ${RAW.models[m].name}`);
+}
+function buildAll(){ buildModelTabs(); buildCosts(); buildAssets(); buildProducts(); buildScenarios(); }
+$('#btnReset').addEventListener('click', () => {
+  if (!confirm('ترجع كل الأرقام للأصل وتمسح التعديلات؟')) return;
+  const mode = S.mode; S = defaults(); try{ localStorage.removeItem(LS_KEY); }catch(e){}
+  buildAll(); render(); toast('رجعت الأرقام الأصلية');
+});
+
+/* ===================================================================
+   الموشن خطوة بخطوة: كل قسم مقسوم لنقاط.
+   كل ضغطة / سهم / مسافة / حركة عجلة تُظهر النقطة التالية فقط.
+   =================================================================== */
+gsap.registerPlugin(ScrollTrigger);
+const STEPS = {}, POS = {}, AUTO = {};
+let stepMode = S.stepMode !== false;
+const pick = (sel, s) => typeof sel === 'string' ? $$(sel, s) : [].concat(sel).filter(Boolean);
+const E = {ease:'power3.out'};
+const up = (sel, o={}) => (tl, s) => { const els = pick(sel, s); if (els.length) tl.from(els, {y:28, opacity:0, duration:.55, stagger:.1, ...E, ...o}); };
+const head = (tl, s) => up('.head .kicker, .head h2.title')(tl, s);
+const lead = (tl, s) => up('.head .lead')(tl, s);
+const bars = (sel, o={}) => (tl, s) => { const b = pick(sel, s); if (!b.length) return;
+  tl.from(b, {opacity:0, y:12, stagger:.07, duration:.35, ...E}, 0)
+    .from(b.map(x => $('.fl', x)).filter(Boolean), {scaleX:0, stagger:.09, duration:.85, ease:'power2.out', ...o}, .1); };
+const counts = sel => (tl, s) => { const els = pick(sel, s); tl.add(() => { if (!tl.reversed()) countEls(els); }, .15); };
+const seq = (...fns) => (tl, s) => fns.forEach(f => f(tl, s));
+function countEls(els){
+  els.flatMap(e => [e, ...$$('[data-count]', e)]).filter(e => e.hasAttribute('data-count')).forEach(el => {
+    if (!el._o || !isFinite(el._v) || reduce) return;
+    el._o.v = 0;
+    gsap.to(el._o, {v:el._v, duration:1.3, ease:'power3.out', overwrite:true, onUpdate(){ el.textContent = fmt(el._o.v, el._d||0); }});
+  });
+}
+
+/* النقاط لكل قسم، بالترتيب اللي تطلع فيه */
+function defs(){ return {
+  cover: [
+    tl => tl.from('#logoBox', {scale:.6, opacity:0, duration:1, ease:'back.out(1.6)'})
+            .from('#spots .spot', {scale:0, opacity:0, duration:.5, stagger:{each:.02, from:'random'}, ease:'back.out(2)'}, '-=.5'),
+    up('#coverLine', {y:40, duration:.8}),
+    seq(up('#coverTags span'), up('#cover .scroll-hint'))
+  ],
+  market: [head, lead,
+    (tl, s) => { tl.from('#market .map-card', {opacity:0, y:30, duration:.5, ...E});
+      $$('#map .pin .drop').forEach((p,i) => tl.from(p, {y:-120, opacity:0, duration:.6, ease:'bounce.out'}, .3 + i*.16));
+      tl.from($$('#map .pin .lbl'), {opacity:0, duration:.3, stagger:.16}, .7);
+      tl.from('#shopPanel', {opacity:0, x:-30, duration:.5, ...E}, .4); },
+    ...$$('#facts .fact').map(f => up(f, {x:-30, y:0}))
+  ],
+  slice: [head, lead, bars('#sliceBars .bar:not(.me)'), bars('#sliceBars .bar.me', {duration:1.1}), up('#sliceGap')],
+  boxes: [head, lead,
+    up('#boxSvg, #boxes .grid2 > div:first-child > p', {y:40}),
+    tl => tl.fromTo('#tray', {x:0}, {x:-250, duration:1.1, ease:'power2.inOut'}),
+    tl => tl.from('#boxSvg .sauce', {y:60, opacity:0, scale:.4, transformOrigin:'50% 100%', stagger:.3, duration:.6, ease:'back.out(2)'}).from('#sauceLbl', {opacity:0, duration:.4}),
+    bars('#boxBars .bar:not(.me)'),
+    seq(bars('#boxBars .bar.me'), up('#boxes .grid2 > div:last-child > p'))
+  ],
+  coffee: [head, lead,
+    tl => tl.from('#cupSvg', {opacity:0, y:30, duration:.5, ...E}).from($$('#cupTicks .tick'), {opacity:0, x:-20, stagger:.1, duration:.4}, .2),
+    tl => tl.fromTo(CUPP, {v:0}, {v:1, duration:1.6, ease:'power2.inOut', onUpdate:placeCup}).from('#cupMe', {opacity:0, duration:.4}, .3),
+    up('#coffee .vs .card:first-child'),
+    tl => tl.from('#soroCard', {scale:1.3, rotate:-6, opacity:0, duration:.6, ease:'back.out(2)'}),
+    seq(up('#coffee .grid2 > div:last-child > .card'), bars('#literBars .bar'))
+  ],
+  experience: [head,
+    tl => tl.from('#experience .card', {opacity:0, y:24, duration:.5, ...E}),
+    ...$$('#xpTbl tbody tr').map(tr => tl => tl.from(tr, {opacity:0, x:24, duration:.4, ...E})
+       .fromTo($('.check path', tr), {strokeDasharray:30, strokeDashoffset:30}, {strokeDashoffset:0, duration:.45, ease:'power2.inOut'}, .15)
+       .from($('.check circle', tr), {scale:0, duration:.35, ease:'back.out(3)'}, .1))
+  ],
+  costs: [head, lead, up('#modelTabs'), up('#costRows .cost-row', {x:30, y:0, stagger:.07}),
+    seq(up('#costs .grid2 > div:last-child > :nth-child(-n+3)'), counts('#fixedTotal')),
+    tl => tl.from('#costStack', {opacity:0, duration:.3}).from($$('#costStack .seg'), {scaleX:0, transformOrigin:'right center', stagger:.15, duration:.7, ease:'back.out(1.2)'}, .1).from('#costLegend', {opacity:0, duration:.4}, .4)
+  ],
+  assets: [head, lead,
+    up('#assetGrid > *', {scale:.9, y:30, stagger:.06, ease:'back.out(1.6)'}),
+    seq(up('#assets .grid2 > .card'), counts('#assets .kpis')),
+    (tl, s) => { up('#assets .grid2 > .card > :not(.kpis)', {stagger:.08})(tl, s); tl.add(() => { if (!tl.reversed()) countMonths(); }, .2); }
+  ],
+  products: [head, lead,
+    tl => tl.from('#products .tbl-wrap', {opacity:0, y:24, duration:.5, ...E}).from($$('#prodTbl tbody tr'), {opacity:0, x:20, stagger:.05, duration:.3}, .2).from($$('#prodTbl [data-pb]'), {scaleX:0, stagger:.05, duration:.6}, .4),
+    up('#comboAlert, #costNote')
+  ],
+  scenarios: [head, lead, up('#scenBtns .pill', {y:12, stagger:.04, duration:.35}),
+    up('#qtyGrid, #appsBox'),
+    seq(up('#scenarios .profit-hero', {scale:.92, y:0, ease:'back.out(1.6)'}), counts('#profitBig')),
+    seq(up('#scenarios .kpis .kpi', {stagger:.08}), counts('#scenarios .kpis')),
+    seq(up('#scenarios .scen-bars'), bars('#scenCmp .bar'))
+  ],
+  split: [seq(head, counts('#spProfit')), seq(lead, up('#spMode')),
+    tl => tl.from($$('#splitBar .seg'), {scaleX:0, transformOrigin:'right center', stagger:.2, duration:.6, ease:'power2.out'}),
+    tl => tl.from($$('#coins i'), {scale:0, opacity:0, stagger:.008, duration:.3, ease:'back.out(3)'}),
+    up('#splitLegend')
+  ],
+  target: [head, lead, seq(up('#target .grid2 > .card'), counts('#tgSales')),
+    seq(up('#target .grid2 > div:last-child > .small'), up('#target .need .card', {stagger:.15}), counts('#target .need'))
+  ],
+  gap: [head, lead,
+    up('#gap .grid2 > div:first-child > .slider, #gRef', {stagger:.12}),
+    tl => tl.from('#gap .tbl-wrap', {opacity:0, y:20, duration:.4}).from($$('#gapTbl tbody tr'), {opacity:0, x:20, stagger:.06, duration:.35}, .1),
+    seq(up('#gap .profit-hero', {scale:.92, y:0, ease:'back.out(1.6)'}), counts('#gProfit')),
+    seq(up('#gap .kpis .kpi, #gap .grid2 > div:last-child > p'), counts('#gap .kpis'))
+  ],
+  next: [head, ...$$('#decisions .card').map(c => up(c, {y:50, ease:'back.out(1.4)'})),
+    up('.slogans span', {scale:.6, y:0, stagger:.08, ease:'back.out(2)'}),
+    up('#next details')
+  ]
+}; }
+
+function buildSteps(id){
+  const s = $('#' + id), fns = defs()[id] || [];
+  STEPS[id] = fns.map(fn => { const tl = gsap.timeline({paused:true}); fn(tl, s); return tl; });
+}
+function buildAllSteps(){ SECS().forEach(s => { buildSteps(s.id); POS[s.id] = 0; }); placeCup(); }
+const stepTargets = tl => tl.getChildren(true, true, false).flatMap(t => t.targets()).filter(t => t instanceof Element);
+function rebuildSteps(id){ // بعد ما ينبني جزء من القسم من جديد (تغيير النموذج أو السيناريو)
+  if (!STEPS[id]) return;
+  const n = POS[id];
+  STEPS[id].forEach(tl => { const tg = stepTargets(tl); tl.kill(); gsap.set(tg, {clearProps:'opacity,transform,visibility'}); });
+  buildSteps(id);
+  STEPS[id].forEach((tl, i) => { if (i < n) tl.progress(1); });
+}
+function playStep(id, i){ const t = STEPS[id][i]; if (!t) return; if (reduce) t.progress(1); else t.play(0); }
+function hideStep(id, i){ const t = STEPS[id][i]; if (!t) return; if (reduce) t.progress(0); else t.reverse(); }
+function revealNext(id){ if (POS[id] >= STEPS[id].length) return false; playStep(id, POS[id]); POS[id]++; updateHint(); return true; }
+function revealAll(id, animate){
+  AUTO[id]?.kill();
+  const from = POS[id], list = STEPS[id];
+  if (!animate || reduce){ for (let i = from; i < list.length; i++) list[i].progress(1); }
+  else { const m = gsap.timeline(); for (let i = from; i < list.length; i++) m.add(() => list[i].play(0), (i - from) * .45); AUTO[id] = m; }
+  POS[id] = list.length; updateHint();
+}
+function resetSec(id){ AUTO[id]?.kill(); for (let i = STEPS[id].length - 1; i >= 0; i--) STEPS[id][i].pause(0); POS[id] = 0; }
+function countMonths(){
+  const el = $('#pbCounter'), pb = el._pb;
+  if (pb == null || !isFinite(pb) || reduce){ el.textContent = fmtM(pb); return; }
+  const o = {v:0};
+  gsap.to(o, {v:pb, duration:Math.min(2.4, .4 + pb*.12), ease:'power1.inOut', onUpdate(){ el.textContent = fmtM(o.v); renderMonths(o.v); }, onComplete(){ renderMonths(pb); }});
+}
+
+/* ===================================================================
+   التنقل: سكرول أو شرائح
+   =================================================================== */
+const SECS = () => $$('.sec');
+let mode = 'scroll', cur = 0, triggers = [];
+const minPos = id => id === 'cover' ? 1 : 0;
+let snapTo = null, snapUntil = 0;
+function curSec(){
+  if (mode === 'slides') return SECS()[cur];
+  if (snapTo && performance.now() < snapUntil) return snapTo;
+  const y = innerHeight * .4;
+  return SECS().find(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; }) || SECS()[0];
+}
+function scrollToSec(s){
+  snapTo = s; snapUntil = performance.now() + 900;
+  scrollTo({top: s.getBoundingClientRect().top + scrollY, behavior: reduce ? 'auto' : 'smooth'});
+}
+function ensureVisible(id, i){ // لو النقطة الجديدة تحت الشاشة، ننزل لها
+  const tl = STEPS[id][i]; if (!tl) return;
+  let top = Infinity, bot = -Infinity;
+  stepTargets(tl).forEach(e => { const r = e.getBoundingClientRect(); if (!r.height) return; top = Math.min(top, r.top); bot = Math.max(bot, r.bottom); });
+  if (!isFinite(top)) return;
+  const pad = 80, over = bot - (innerHeight - pad);
+  if (over > 0) scrollBy({top: Math.max(0, Math.min(over, top - pad)), behavior: reduce ? 'auto' : 'smooth'});
+}
+function stepNext(){
+  const s = curSec(), id = s.id, ss = SECS(), i = ss.indexOf(s);
+  if (mode === 'slides'){
+    if (stepMode && revealNext(id)) return;
+    if (cur < ss.length - 1) showSlide(cur + 1, 1);
+    return;
+  }
+  if (!stepMode){ if (ss[i+1]) { scrollToSec(ss[i+1]); revealAll(ss[i+1].id, true); } return; }
+  if (POS[id] < STEPS[id].length){
+    if (POS[id] <= minPos(id) && Math.abs(s.getBoundingClientRect().top) > 6){ scrollToSec(s); revealNext(id); return; }
+    const k = POS[id]; revealNext(id); requestAnimationFrame(() => ensureVisible(id, k)); return;
+  }
+  const r = s.getBoundingClientRect();
+  if (r.bottom > innerHeight + 4){ scrollBy({top: Math.min(innerHeight * .8, r.bottom - innerHeight), behavior: reduce ? 'auto' : 'smooth'}); return; }
+  const nx = ss[i+1]; if (!nx) return;
+  scrollToSec(nx); if (POS[nx.id] === 0) revealNext(nx.id);
+}
+function stepPrev(){
+  const s = curSec(), id = s.id, ss = SECS(), i = ss.indexOf(s);
+  if (stepMode && POS[id] > Math.max(minPos(id), mode === 'slides' ? 1 : 0)){ POS[id]--; hideStep(id, POS[id]); updateHint(); return; }
+  if (mode === 'slides'){ if (cur > 0) showSlide(cur - 1, -1); return; }
+  if (ss[i-1]) scrollToSec(ss[i-1]);
+}
+function setupScroll(){
+  triggers.forEach(t => t.kill()); triggers = [];
+  SECS().forEach((s, i) => {
+    // الوضع التلقائي: يظهر القسم كله لما يدخل
+    triggers.push(ScrollTrigger.create({trigger:s, start:'top 65%', onEnter:() => { if (!stepMode) revealAll(s.id, true); }}));
+    // لو تخطيتوا القسم بالسكرول بدون ما تكشفونه، ينكشف عشان ما يبقى فاضي
+    triggers.push(ScrollTrigger.create({trigger:s, start:'bottom 35%', onEnter:() => { if (stepMode && POS[s.id] < STEPS[s.id].length) revealAll(s.id, false); }}));
+    triggers.push(ScrollTrigger.create({trigger:s, start:'top 50%', end:'bottom 50%', onToggle:self => { if (self.isActive){ cur = i; markMenu(); updateHint(); if (!booting) history.replaceState(null, '', '#' + s.id); } }}));
+  });
+  ScrollTrigger.refresh();
+}
+let hintRaf;
+function onScrollProgress(){
+  if (mode !== 'scroll') return;
+  const h = document.documentElement.scrollHeight - innerHeight;
+  $('#prog').style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+  cancelAnimationFrame(hintRaf); hintRaf = requestAnimationFrame(updateHint);
+}
+addEventListener('scroll', onScrollProgress, {passive:true});
+function updateHint(){
+  const h = $('#stepHint'); if (!h || !STEPS.cover) return;
+  const s = curSec(), n = STEPS[s.id].length, p = POS[s.id];
+  h.classList.toggle('show', stepMode && p < n);
+  $('#stepHintTx').textContent = `${p}/${n}`;
+}
+
+function fitSlide(s){
+  const k = Math.min(innerWidth / 1600, innerHeight / 900);
+  s.style.transform = `translate(-50%,-50%) scale(${k})`;
+  const w = $('.wrap', s); w.style.transform = '';
+  const h = w.scrollHeight;
+  w.style.transform = h > 900 ? `scale(${900 / h})` : '';
+}
+function showSlide(i, dir = 1){
+  const ss = SECS(); if (i < 0 || i >= ss.length) return;
+  ss.forEach(s => s.classList.remove('on'));
+  const s = ss[i], id = s.id; s.classList.add('on'); cur = i; fitSlide(s);
+  if (!reduce) gsap.fromTo(s, {opacity:0}, {opacity:1, duration:.45, ease:'power2.out', clearProps:'opacity'});
+  if (!stepMode){ resetSec(id); revealAll(id, true); }
+  else if (dir > 0){ resetSec(id); revealNext(id); }     // شريحة جديدة: يطلع العنوان بس
+  else if (dir < 0) revealAll(id, false);                 // رجوع: الشريحة كاملة
+  else if (POS[id] === 0) revealNext(id);
+  $('#prog').style.width = ((i + 1) / ss.length * 100) + '%';
+  $('#slideCount').textContent = `${i + 1} / ${ss.length}`;
+  history.replaceState(null, '', '#' + id);
+  markMenu(); updateHint();
+}
+function setMode(m){
+  const ss = SECS();
+  if (m === mode) return;
+  mode = m; S.mode = m; save();
+  $('#modeTx').textContent = m === 'slides' ? 'سكرول' : 'عرض شرائح';
+  if (m === 'slides'){
+    triggers.forEach(t => t.disable(false));
+    document.body.classList.add('slides');
+    showSlide(cur, 0);
+    toast('الأسهم أو المسافة أو الضغط للنقطة التالية، وF لملء الشاشة');
+  } else {
+    document.body.classList.remove('slides');
+    ss.forEach(s => { s.classList.remove('on'); s.style.transform = ''; $('.wrap', s).style.transform = ''; });
+    triggers.forEach(t => t.enable());
+    ScrollTrigger.refresh();
+    ss[cur].scrollIntoView({behavior:'instant', block:'start'});
+    snapTo = ss[cur]; snapUntil = performance.now() + 400;
+    onScrollProgress();
+  }
+  updateHint();
+}
+function setStepMode(on, quiet){
+  stepMode = on; S.stepMode = on; save();
+  $('#stepTx').textContent = on ? 'خطوة بخطوة' : 'تلقائي';
+  $('#btnStep').setAttribute('aria-pressed', on);
+  if (!on){
+    const c = SECS().indexOf(curSec());
+    SECS().forEach((s, i) => { if (i < c) revealAll(s.id, false); else if (i === c) revealAll(s.id, true); });
+  }
+  updateHint();
+  if (!quiet) toast(on ? 'كل ضغطة تُظهر النقطة التالية' : 'كل قسم يظهر كامل تلقائياً');
+}
+function goTo(id){
+  const ss = SECS(), i = ss.findIndex(s => s.id === id); if (i < 0) return;
+  if (mode === 'slides') return showSlide(i, 1);
+  scrollToSec(ss[i]);
+  if (!stepMode) revealAll(id, true); else if (POS[id] === 0) revealNext(id);
+}
+function markMenu(){ $$('#menu a').forEach((a,i) => a.classList.toggle('cur', i === cur)); }
+$('#btnMode').addEventListener('click', () => setMode(mode === 'slides' ? 'scroll' : 'slides'));
+$('#btnStep').addEventListener('click', () => setStepMode(!stepMode));
+$('#stepHint').addEventListener('click', () => stepNext());
+$('#sNext').addEventListener('click', () => stepNext());
+$('#sPrev').addEventListener('click', () => stepPrev());
+$('#btnMenu').addEventListener('click', e => { const m = $('#menu'); const o = m.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); });
+$('#menu').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); $('#menu').classList.remove('open'); goTo(a.getAttribute('href').slice(1)); });
+$$('a[href^="#"]').forEach(a => { if (!a.closest('#menu')) a.addEventListener('click', e => { e.preventDefault(); goTo(a.getAttribute('href').slice(1)); }); });
+addEventListener('hashchange', () => goTo(location.hash.slice(1)));
+function toggleFS(){ if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{}); else document.exitFullscreen?.(); }
+
+/* الضغط في أي مكان فاضي = النقطة التالية */
+document.addEventListener('click', e => {
+  const menuOpen = $('#menu').classList.contains('open');
+  if (!e.target.closest('#menu,#btnMenu')) $('#menu').classList.remove('open');
+  if (menuOpen || e.button !== 0) return;
+  if (!stepMode && mode !== 'slides') return;
+  if (e.target.closest('button,a,input,select,textarea,label,summary,details,.pin,.topbar,.menu,.slide-nav,.map-card,.qty,.step-hint')) return;
+  if (String(getSelection?.() || '').length) return;
+  stepNext();
+});
+/* لوحة المفاتيح */
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = e.target, k = e.key;
+  if (t.matches('input,textarea,select')) return;
+  if (t.matches('button,summary,a') && (k === ' ' || k === 'Enter')) return;
+  if (k === 'f' || k === 'F'){ toggleFS(); e.preventDefault(); return; }
+  if (k === 's' || k === 'S'){ setMode(mode === 'slides' ? 'scroll' : 'slides'); return; }
+  if (!stepMode && mode !== 'slides') return; // سكرول تلقائي: نخلي الأسهم طبيعية
+  if (['ArrowLeft','ArrowDown','PageDown',' ','Enter'].includes(k)){ e.preventDefault(); stepNext(); }
+  else if (['ArrowRight','ArrowUp','PageUp'].includes(k)){ e.preventDefault(); stepPrev(); }
+  else if (mode === 'slides' && k === 'Home'){ e.preventDefault(); showSlide(0, 1); }
+  else if (mode === 'slides' && k === 'End'){ e.preventDefault(); showSlide(SECS().length - 1, -1); }
+});
+/* عجلة الماوس / التراكباد: حركة وحدة = نقطة وحدة */
+let lastW = 0, wDone = false, wAcc = 0;
+addEventListener('wheel', e => {
+  if (e.ctrlKey || e.target.closest('.menu')) return;
+  if (mode !== 'slides'){
+    if (!stepMode || e.deltaY <= 0) return;
+    const s = curSec(); if (POS[s.id] >= STEPS[s.id].length) return; // القسم مكشوف كله: سكرول عادي
+  }
+  e.preventDefault();
+  const now = performance.now(), gap = now - lastW; lastW = now;
+  if (gap > 220){ wDone = false; wAcc = 0; }
+  if (wDone) return;
+  wAcc += Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : 0;
+  if (Math.abs(wAcc) >= 20){ wDone = true; wAcc > 0 ? stepNext() : stepPrev(); }
+}, {passive:false});
+let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (mode === 'slides') fitSlide(SECS()[cur]); }, 120); });
+/* السحب باللمس في وضع الشرائح */
+let tx0 = null;
+addEventListener('touchstart', e => { if (mode === 'slides' && !e.target.closest('input')) tx0 = e.touches[0].clientX; }, {passive:true});
+addEventListener('touchend', e => { if (tx0 == null) return; const dx = e.changedTouches[0].clientX - tx0; tx0 = null; if (Math.abs(dx) > 50) (dx > 0 ? stepNext() : stepPrev()); }, {passive:true});
+
+/* ===================================================================
+   التشغيل
+   =================================================================== */
+function selfTest(){ // معايير القبول من الموجّه
+  const D = S; S = defaults();
+  const shop = calc('shop'), truck = calc('truck'), ev = calc('event');
+  const res = {
+    'المحل: التعادل اليومي ~1,430': Math.round(shop.be),
+    'المحل: الربح الشهري ~9,866': Math.round(shop.profit),
+    'المحل: الاسترداد ~2.9': +shop.payback.toFixed(2),
+    'الترك ~11,358': Math.round(truck.profit),
+    'الفعالية كومبو + قهوة ~2,342': Math.round(ev.profit),
+    'فجوة: أسعار السوق ~30,000': Math.round(calc('shop', {prices:gapPrices(100)}).profit),
+    'فجوة: السوق ونقص 20٪ ~20,400': Math.round(calc('shop', {prices:gapPrices(100), f:.8}).profit)
+  };
+  S = D; return res;
+}
+window.bananaSelfTest = selfTest;
+
+function init(){
+  buildSpots(); buildMap(); buildBox(); buildCup(); buildXP(); buildMenu(); buildAll();
+  render();
+  buildAllSteps();
+  setupScroll();
+  booting = false;
+  if (!reduce) gsap.to('#wave', {xPercent:-50, duration:14, ease:'none', repeat:-1});
+  setStepMode(stepMode, true);
+  if (stepMode) revealNext('cover'); else revealAll('cover', true);
+  onScrollProgress();
+  const h = location.hash.slice(1);
+  if (S.mode === 'slides'){ const i = SECS().findIndex(s => s.id === h); cur = i >= 0 ? i : 0; setMode('slides'); }
+  else if (h && h !== 'cover') setTimeout(() => goTo(h), 60);
+  if (stepMode) setTimeout(() => toast('اضغط، أو حرّك العجلة، أو استخدم الأسهم لإظهار النقطة التالية'), 1400);
+  console.table(selfTest());
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(init); else addEventListener('load', init);
+</script>
+</body>
+</html>
