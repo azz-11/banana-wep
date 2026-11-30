@@ -410,7 +410,7 @@ details ul{margin:.5em 0 0;padding-inline-start:1.2em}
     <div class="grid2">
       <div>
         <svg class="box-svg" id="boxSvg" viewBox="0 0 580 360" role="img" aria-label="رسم لعلبة درج تنفتح ويطلع منها 3 صوصات"></svg>
-        <p class="muted small" style="text-align:center;margin-top:6px">رسم توضيحي للعلبة. حطوا صور العلبة الحقيقية مكانه إذا تبون.</p>
+        <p class="muted small" style="text-align:center;margin-top:6px">رسم توضيحي للعلبة. بنحط صور العلبة الحقيقية مكانه.</p>
       </div>
       <div>
         <div class="bars" id="boxBars"></div>
@@ -565,7 +565,7 @@ details ul{margin:.5em 0 0;padding-inline-start:1.2em}
   <div class="wrap">
     <div class="head">
       <span class="kicker"><span class="n">11</span>وين تروح 100 ريال</span>
-      <h2 class="title">من كل 100 ريال يبقى لكم <span class="hl"><span class="n" data-count data-d="1" id="spProfit"></span> ريال</span></h2>
+      <h2 class="title">من كل 100 ريال يبقى لنا <span class="hl"><span class="n" data-count data-d="1" id="spProfit"></span> ريال</span></h2>
       <p class="lead" id="spLead"></p>
     </div>
     <div class="pills" id="spMode" style="margin-bottom:16px">
@@ -583,7 +583,7 @@ details ul{margin:.5em 0 0;padding-inline-start:1.2em}
   <div class="wrap">
     <div class="head">
       <span class="kicker"><span class="n">12</span>الهدف</span>
-      <h2 class="title">كم لازم تبيعون <span class="hl">يومياً</span>؟</h2>
+      <h2 class="title">كم لازم نبيع <span class="hl">يومياً</span>؟</h2>
       <p class="lead" id="tgLead"></p>
     </div>
     <div class="grid2">
@@ -613,13 +613,13 @@ details ul{margin:.5em 0 0;padding-inline-start:1.2em}
   <div class="wrap">
     <div class="head">
       <span class="kicker"><span class="n">13</span>فجوة الأسعار</span>
-      <h2 class="title">لو رفعتوا الأسعار <span class="hl">لمستوى السوق</span>؟</h2>
-      <p class="lead">سعر 11 للقطعة يقول للعميل إن بنانا «صنف رخيص»، وهذا عكس اللي تبنونه: محل متخصص بـ4 نكهات وعلبة درج وبوكس فيه صوصات.</p>
+      <h2 class="title">لو رفعنا الأسعار <span class="hl">لمستوى السوق</span>؟</h2>
+      <p class="lead">سعر 11 للقطعة يقول للعميل إن بنانا «صنف رخيص»، وهذا عكس اللي نبغاه: محل متخصص بـ4 نكهات وعلبة درج وبوكس فيه صوصات.</p>
     </div>
     <div class="grid2">
       <div style="display:grid;gap:18px">
         <div class="slider">
-          <div class="row"><span>رفع الأسعار باتجاه السوق</span><span class="n" id="gRaiseV"></span></div>
+          <div class="row"><span>نرفع الأسعار باتجاه السوق</span><span class="n" id="gRaiseV"></span></div>
           <input type="range" id="gRaise" min="0" max="100" step="5" aria-label="نسبة رفع الأسعار لمستوى السوق">
         </div>
         <div class="slider">
@@ -760,9 +760,9 @@ const COFFEE = [ // قسم 5
 ];
 const LITERS = [{n:'آدم كافيه (جالون 1.2 لتر)', p:49},{n:'جليزد / منؤشة / شقفة', p:46, lo:39}];
 const DISTRICTS = [ // الخريطة تقريبية. الترتيب = ترتيب نزول الدبابيس
-  {id:'shati', n:'الشاطئ', x:120, y:360, shops:[{n:"جوانز بيكري", e:"Joan's Bakery", d:'بنانا بريد بنكهة إيرل غراي مع تغطية ماتشا، وزبائنه يقولون إنه أحسن شي عندهم', w:'أقرب منافس لفكرتكم: نكهة مبتكرة مع تغطية'}]},
+  {id:'shati', n:'الشاطئ', x:120, y:360, shops:[{n:"جوانز بيكري", e:"Joan's Bakery", d:'بنانا بريد بنكهة إيرل غراي مع تغطية ماتشا، وزبائنه يقولون إنه أحسن شي عندهم', w:'أقرب منافس لفكرتنا: نكهة مبتكرة مع تغطية'}]},
   {id:'zahra', n:'الزهراء', x:176, y:384, shops:[{n:'ديو سيليكشنز', e:'Dew Selections', d:'بنانا بريد وبودينق موز وكيكة ماربل، وتقييم يقول إنه أحسن بنانا بريد في جدة', w:'فيه عملاء يدوّرون على «أحسن بنانا بريد» بالاسم'},{n:'بالز', d:'شريحة يدوية بالشوكولاتة، 20 ريال'},{n:'بريد أهيد', d:'البنانا بريد مو بارز عندهم'}]},
-  {id:'salama', n:'السلامة', x:226, y:372, shops:[{n:'جوى كافيه', e:'JOY cafe', d:'بنانا بريد بالهيل، والموظفين يرشحونه', w:'الهيل ممكن يكون نكهة موسمية لكم'},{n:'سورتد', e:'SORT', d:'كيكة موز بالشوكولاتة. كافيه أغلبه سفري'},{n:'كوب وكنبة', d:'بنانا بريد لوف يقدّم بارد (3 فروع)'}]},
+  {id:'salama', n:'السلامة', x:226, y:372, shops:[{n:'جوى كافيه', e:'JOY cafe', d:'بنانا بريد بالهيل، والموظفين يرشحونه', w:'الهيل ممكن يكون نكهة موسمية لنا'},{n:'سورتد', e:'SORT', d:'كيكة موز بالشوكولاتة. كافيه أغلبه سفري'},{n:'كوب وكنبة', d:'بنانا بريد لوف يقدّم بارد (3 فروع)'}]},
   {id:'nahda', n:'النهضة', x:168, y:318, shops:[{n:'محمصة سرو', d:'عرض بنانا بريد مع قهوة اليوم بـ15 ريال', w:'منافس الكومبو المباشر'}]},
   {id:'andalus', n:'الأندلس', x:196, y:470, shops:[{n:'بالز', d:'البنانا بريد مو بارز عندهم'},{n:'سويت بريد', d:'قالب بالحجم الكامل بـ137 ريال'}]},
   {id:'waha', n:'الواحة', x:276, y:340, shops:[{n:'محمصة سرو', d:'فرع ثاني لنفس العرض بـ15 ريال'}]},
@@ -977,9 +977,9 @@ function buildMap(){
 function showDistrict(i){
   $$('#map .pin').forEach((p,j)=>p.classList.toggle('act', j===i));
   const el = $('#shopPanel');
-  if (i < 0){ el.innerHTML = `<h3>مرّر على أي دبوس</h3><p class="placeholder">تطلع لك المحلات في الحي، ووش تقدّم، وليش تهمّكم. على الجوال اضغط على الدبوس.</p>`; return; }
+  if (i < 0){ el.innerHTML = `<h3>مرّر على أي دبوس</h3><p class="placeholder">تطلع لك المحلات في الحي، ووش تقدّم، وليش تهمّنا. على الجوال اضغط على الدبوس.</p>`; return; }
   const d = DISTRICTS[i];
-  el.innerHTML = `<div class="tag y">${d.n}</div>` + d.shops.map(s => `<div class="shop-item"><b>${s.n}</b>${s.e?` <span class="lat small muted">${s.e}</span>`:''}<div class="small">${s.d}</div>${s.w?`<div class="small" style="margin-top:4px"><span class="tag">ليش يهمّكم</span> ${s.w}</div>`:''}</div>`).join('');
+  el.innerHTML = `<div class="tag y">${d.n}</div>` + d.shops.map(s => `<div class="shop-item"><b>${s.n}</b>${s.e?` <span class="lat small muted">${s.e}</span>`:''}<div class="small">${s.d}</div>${s.w?`<div class="small" style="margin-top:4px"><span class="tag">ليش يهمّنا</span> ${s.w}</div>`:''}</div>`).join('');
   if (!reduce && !booting) gsap.from(el.children, {y:10, opacity:0, stagger:.05, duration:.35, ease:'power2.out'});
 }
 
@@ -1224,7 +1224,7 @@ function render(){
     $('td', tr).innerHTML = `<b>${RAW.items[id].name}</b>${id===best?' <span class="tag y">الأقوى</span>':''}${id===worst?' <span class="tag">الأضعف</span>':''}`;
   });
   const al = [];
-  if (ups.k < ups.b) al.push(`ربح الكومبو (${fmt(ups.k,2)}) أقل من ربح القطعة لحالها (${fmt(ups.b,2)}). ارفعوا سعر الكومبو أو خففوا تكلفته.`);
+  if (ups.k < ups.b) al.push(`ربح الكومبو (${fmt(ups.k,2)}) أقل من ربح القطعة لحالها (${fmt(ups.b,2)}). نرفع سعر الكومبو أو نخفف تكلفته.`);
   const ek = unitProfit('k','event'), eb = unitProfit('b','event');
   if (ek < eb) al.push(`في الفعالية: ربح الكومبو (${fmt(ek,2)}) أقل من القطعة (${fmt(eb,2)}).`);
   $('#comboAlert').hidden = !al.length; $('#comboAlertTx').textContent = al.join(' ');
@@ -1285,7 +1285,7 @@ function render(){
   tnum($('#nCups'), ((+q.c||0) + (+q.k||0)) * fac);
   tnum($('#nBox'), ((+q.B||0) + (+q.S||0) + (+q.L||0) + (+q.t||0) + (+q.h||0) + (+q.m||0)) * fac);
   $('#tgLead').innerHTML = `${MN}، بمزيج السيناريو الحالي. التعادل <span class="n">${fmt(R.be)}</span> ريال يومياً، وكل ريال زيادة يبقى منه <span class="n">${fmt(R.ratio*100,1)}</span> هللة.`;
-  $('#tgCmp').innerHTML = isFinite(need) && R.sales ? `البيع الحالي <span class="n">${fmt(R.sales)}</span> ريال، يعني تحتاجون <b class="n">${fmt((fac-1)*100)}%</b> ${fac>=1?'زيادة':'(أقل من الحالي)'}.` : '';
+  $('#tgCmp').innerHTML = isFinite(need) && R.sales ? `البيع الحالي <span class="n">${fmt(R.sales)}</span> ريال، يعني نحتاج <b class="n">${fmt((fac-1)*100)}%</b> ${fac>=1?'زيادة':'(أقل من الحالي)'}.` : '';
 
   /* 13 الفجوة */
   const gmk = gapModel(), GN = RAW.models[gmk].name;
@@ -1307,10 +1307,10 @@ function render(){
   const Apps40 = calc(gmk, {apps:40});
   const capShop = calc('shop').capital, capTruck = calc('truck').capital;
   const decs = [
-    {h:'ارفعوا الأسعار لمستوى السوق', p:`بأسعار السوق يصير الربح ~<b class="n">${fmt(Gm.profit)}</b> ريال، وحتى لو قلّ الزبائن 20٪ يبقى ~<b class="n">${fmt(Gm20.profit)}</b> مقابل <b class="n">${fmt(Gnow.profit)}</b> اليوم.`},
-    {h:'البوكس الكبير هو النجم', p:`كل بوكس يجيب <b class="n">${fmt(ups.B,2)}</b> ريال ربح، والقهوة المفردة <b class="n">${fmt(ups.c,2)}</b> بس. ادفعوا البوكسات للجمعات والشركات.`},
+    {h:'نرفع الأسعار لمستوى السوق', p:`بأسعار السوق يصير الربح ~<b class="n">${fmt(Gm.profit)}</b> ريال، وحتى لو قلّ الزبائن 20٪ يبقى ~<b class="n">${fmt(Gm20.profit)}</b> مقابل <b class="n">${fmt(Gnow.profit)}</b> اليوم.`},
+    {h:'البوكس الكبير هو النجم', p:`كل بوكس يجيب <b class="n">${fmt(ups.B,2)}</b> ريال ربح، والقهوة المفردة <b class="n">${fmt(ups.c,2)}</b> بس. ندفع البوكسات للجمعات والشركات.`},
     {h:'التطبيقات للتسويق، مو للبيع', p:`نفس المزيج لما 40٪ منه يروح عبر التطبيقات، ينزل الربح من <b class="n">${fmt(Gnow.profit)}</b> إلى <b class="n">${fmt(Apps40.profit)}</b> ريال.`},
-    {h:'زيارة ميدانية قبل الافتتاح', p:`زوروا جوانز وديو سيليكشنز وجوى وسرو، وسجلوا حجم الشريحة وسعرها داخل الفرع. وابدأوا بالمحل (رأس مال <b class="n">${fmt(capShop)}</b>) قبل الترك (<b class="n">${fmt(capTruck)}</b>).`}
+    {h:'زيارة ميدانية قبل الافتتاح', p:`نزور جوانز وديو سيليكشنز وجوى وسرو، ونسجل حجم الشريحة وسعرها داخل الفرع. ونبدأ بالمحل (رأس مال <b class="n">${fmt(capShop)}</b>) قبل الترك (<b class="n">${fmt(capTruck)}</b>).`}
   ];
   const dBox = $('#decisions');
   if (!dBox.children.length) dBox.innerHTML = decs.map((d,i) => `<div class="card dec"><div class="no">0${i+1}</div><h3>${d.h}</h3><p class="small"></p></div>`).join('');
